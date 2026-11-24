@@ -1,6 +1,13 @@
 # ggplot2 4.0.4
 
 This is a hotfix release anticipating the upcoming changes in the S7 package.
+* Plots and layers again accept aesthetic mappings reclassed as `uneval`
+  by extensions when using S7 1.0.0 (@t-kalinowski).
+
+* Updates for compatibility with S7 > 0.2.2.
+ 
+* Faceting by a named vector no longer partially matches the `names` attribute
+  in place of the `n` attribute (@taekop, #6891).
 
 * Updates for compatibility with S7 > 0.2.2 (#6914).
 * S7 subclasses now inherit legacy 'compatibility names' in their
