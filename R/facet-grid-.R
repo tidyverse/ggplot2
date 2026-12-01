@@ -294,10 +294,6 @@ FacetGrid <- ggproto(
     }
 
     base_rows <- combine_vars(data, params$plot_env, rows, drop = params$drop)
-    if (!params$as.table) {
-      rev_order <- function(x) factor(x, levels = rev(ulevels(x)))
-      base_rows[] <- lapply(base_rows, rev_order)
-    }
     base_cols <- combine_vars(data, params$plot_env, cols, drop = params$drop)
     base <- df.grid(base_rows, base_cols)
 
@@ -319,14 +315,29 @@ FacetGrid <- ggproto(
     )
     base <- unique0(base)
 
+    # Use separate ordering keys so labellers receive the original row values.
+    row_keys <- base[names(rows)]
+    if (!params$as.table) {
+      for (var in names(rows)) {
+        values <- rev(ulevels(base_rows[[var]]))
+        x <- row_keys[[var]]
+        if (is.factor(x)) {
+          values <- as.character(values)
+        }
+        # Missing values and any "(all)" margin follow the reversed levels.
+        values <- c(values[!is.na(values)], NA, levels(x))
+        row_keys[[var]] <- match(x, values)
+      }
+    }
+
     # Create panel info dataset
-    panel <- id(base, drop = TRUE)
+    panel <- id(c(row_keys, base[names(cols)]), drop = TRUE)
     panel <- factor(panel, levels = seq_len(attr(panel, "n", exact = TRUE)))
 
     rows <- if (!length(names(rows))) {
       rep(1L, length(panel))
     } else {
-      id(base[names(rows)], drop = TRUE)
+      id(row_keys, drop = TRUE)
     }
     cols <- if (!length(names(cols))) {
       rep(1L, length(panel))

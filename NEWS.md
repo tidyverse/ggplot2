@@ -1,5 +1,8 @@
 # ggplot2 (development version)
 
+* `facet_grid(as.table = FALSE)` preserves row variable types so `label_bquote()`
+  displays the original values (@yucheng-du, #6864).
+
 * Updates for compatibility with S7 > 0.2.2.
  
 * Faceting by a named vector no longer partially matches the `names` attribute

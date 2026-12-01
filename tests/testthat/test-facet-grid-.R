@@ -180,6 +180,19 @@ test_that("facet_grid(as.table) reverses rows", {
   expect_equal(as.character(two$a), c("1", "2"))
 })
 
+test_that("reversing facet rows keeps numeric values for strip labels", {
+  df <- data_frame(a = c(0.15, 0.85), x = 1:2)
+  p <- ggplot(df, aes(x, x)) +
+    geom_point() +
+    facet_grid(a ~ ., as.table = FALSE, labeller = label_bquote(alpha == .(a)))
+
+  expect_equal(
+    get_strip_labels(p)$rows[[1]],
+    list(quote(alpha == 0.85), quote(alpha == 0.15))
+  )
+  expect_doppelganger("numeric labels in reversed facet rows", p)
+})
+
 test_that("facet_grid(drop = FALSE) preserves unused levels", {
   grid_a <- panel_layout(facet_grid(a ~ ., drop = FALSE), list(a2))
   expect_equal(nrow(grid_a), 4)
