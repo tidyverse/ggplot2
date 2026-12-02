@@ -174,10 +174,103 @@ test_that("facet_grid(margins) add correct combinations", {
 
 test_that("facet_grid(as.table) reverses rows", {
   one <- panel_layout(facet_grid(a ~ ., as.table = FALSE), list(a))
-  expect_equal(as.character(one$a), c("2", "1"))
+  expect_equal(one$a, c(2, 1))
 
   two <- panel_layout(facet_grid(a ~ ., as.table = TRUE), list(a))
-  expect_equal(as.character(two$a), c("1", "2"))
+  expect_equal(two$a, c(1, 2))
+})
+
+test_that("reversed facet rows keep NA and margins last", {
+  df <- data_frame(a = c(0.15, NA, 0.85, NaN), b = "x")
+  grid <- panel_layout(
+    facet_grid(a ~ b, as.table = FALSE, margins = "b"),
+    list(df)
+  )
+  expect_equal(unique(grid$a), c(NaN, 0.85, 0.15, NA))
+
+  grid <- panel_layout(
+    facet_grid(a ~ b, as.table = FALSE, margins = "a"),
+    list(df)
+  )
+  expect_equal(as.character(grid$a), c("NaN", "0.85", "0.15", NA, "(all)"))
+})
+
+test_that("label_bquote() shows numeric values in reversed facet rows", {
+  df <- data_frame(a = c(0.15, 0.85))
+  p <- ggplot(df, aes(a, a)) +
+    geom_point() +
+    facet_grid(
+      a ~ .,
+      as.table = FALSE,
+      labeller = label_bquote(rows = alpha == .(a))
+    )
+
+  expect_doppelganger("reversed numeric row labels", p)
+})
+
+test_that("reversed facet rows map durations to panels", {
+  df <- data_frame(x = 1:3, elapsed = as.difftime(c(1, 10, NA), units = "mins"))
+  p <- ggplot(df, aes(x, x)) +
+    geom_point() +
+    facet_grid(elapsed ~ ., as.table = FALSE)
+
+  expect_equal(get_layer_data(p)$PANEL, factor(c(2, 1, 3)))
+})
+
+test_that("a layer with a missing timestamp maps to the missing facet row", {
+  df <- data_frame(
+    x = 1:2,
+    when = as.POSIXct("2025-10-01", tz = "UTC") + c(60, NA_real_)
+  )
+  p <- ggplot(df, aes(x, x)) +
+    geom_point(data = df[2, , drop = FALSE]) +
+    facet_grid(when ~ ., as.table = FALSE)
+
+  built <- ggplot_build(p)
+  layout <- built@layout$layout
+  expect_equal(built@data[[1]]$PANEL, layout$PANEL[is.na(layout$when)])
+  expect_s3_class(ggplot_gtable(built), "gtable")
+})
+
+test_that("reversed facet rows share a panel for missing factor values", {
+  a <- addNA(factor(c("a", NA, "a")))
+  is.na(a)[3] <- TRUE
+  p <- ggplot(data_frame(x = 1:3, a = a), aes(x, x)) +
+    geom_point() +
+    facet_grid(a ~ ., as.table = FALSE)
+
+  built <- ggplot_build(p)
+  expect_equal(built@layout$layout$PANEL, factor(1:2))
+  expect_equal(built@data[[1]]$PANEL, factor(c(1, 2, 2)))
+  expect_s3_class(ggplot_gtable(built), "gtable")
+})
+
+test_that("a partial layer visits each matching reversed row once", {
+  a <- addNA(factor(c("real", NA, "real")))
+  is.na(a)[3] <- TRUE
+  df <- data_frame(x = 1:3, z = c("A", "A", "B"), a = a)
+  p <- ggplot(df, aes(x, x)) +
+    geom_point() +
+    geom_point(data = data_frame(x = 9, z = "A")) +
+    facet_grid(vars(z, a), as.table = FALSE)
+
+  built <- ggplot_build(p)
+  layout <- built@layout$layout
+  expect_equal(sort(built@data[[2]]$PANEL), layout$PANEL[layout$z == "A"])
+})
+
+test_that("reversed numeric rows map each point or reject ambiguous levels", {
+  df <- data_frame(x = 1:3, a = c(1, 1 + 1e-10, 2))
+  p <- ggplot(df, aes(x, x)) +
+    geom_point() +
+    facet_grid(a ~ ., as.table = FALSE)
+
+  expect_equal(get_layer_data(p)$PANEL, factor(c(3, 2, 1)))
+
+  p@data$a[2] <- 1 + .Machine$double.eps
+  expect_error(ggplot_build(p), "factor level .* is duplicated")
+  p <- p + facet_grid(a ~ ., as.table = FALSE, margins = TRUE)
+  expect_error(ggplot_build(p), "factor level .* is duplicated")
 })
 
 test_that("facet_grid(drop = FALSE) preserves unused levels", {
