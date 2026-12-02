@@ -294,7 +294,9 @@ FacetGrid <- ggproto(
     }
 
     base_rows <- combine_vars(data, params$plot_env, rows, drop = params$drop)
+    row_values <- NULL
     if (!params$as.table) {
+      row_values <- Filter(is_bare_numeric, base_rows)
       rev_order <- function(x) factor(x, levels = rev(ulevels(x)))
       base_rows[] <- lapply(base_rows, rev_order)
     }
@@ -332,6 +334,15 @@ FacetGrid <- ggproto(
       rep(1L, length(panel))
     } else {
       id(base[names(cols)], drop = TRUE)
+    }
+
+    # Restore numeric values for labellers after assigning panels.
+    # A row margin adds an unmatched "(all)" value and must stay a factor.
+    for (var in names(row_values)) {
+      i <- match(base[[var]], base_rows[[var]])
+      if (!anyNA(i)) {
+        base[[var]] <- row_values[[var]][i]
+      }
     }
 
     panels <- data_frame0(PANEL = panel, ROW = rows, COL = cols, base)
