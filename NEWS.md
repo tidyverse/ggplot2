@@ -1,4 +1,4 @@
-# ggplot2 (developement version)
+# ggplot2 4.0.5
 
 This is a hotfix release to fix fallout from version 4.0.4.
 * Plots and layers again accept aesthetic mappings reclassed as `uneval`
