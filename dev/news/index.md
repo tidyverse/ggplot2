@@ -2,8 +2,6 @@
 
 ## ggplot2 (development version)
 
-- Updates for compatibility with S7 \> 0.2.2.
-
 - Faceting by a named vector no longer partially matches the `names`
   attribute in place of the `n` attribute
   ([@taekop](https://github.com/taekop),
@@ -40,11 +38,6 @@
   one-sided, and four position checks were tautological self-comparisons
   ([@sims1253](https://github.com/sims1253)).
 
-- [`make_constructor()`](https://ggplot2.tidyverse.org/dev/reference/make_constructor.md)
-  no longer captures
-  [`rlang::list2()`](https://rlang.r-lib.org/reference/list2.html) at
-  build time.
-
 - The `arrow` and `arrow.fill` arguments are now available in
   [`geom_linerange()`](https://ggplot2.tidyverse.org/dev/reference/geom_linerange.md)
   and
@@ -64,12 +57,6 @@
   [`stat_boxplot()`](https://ggplot2.tidyverse.org/dev/reference/geom_boxplot.md)
   ([@teunbrand](https://github.com/teunbrand),
   [\#6600](https://github.com/tidyverse/ggplot2/issues/6600))
-
-- Implemented [`as.list()`](https://rdrr.io/r/base/list.html) and
-  [`S7::convert()`](https://rconsortium.github.io/S7/reference/convert.html)
-  methods for lists and classes in ggplot2
-  ([@teunbrand](https://github.com/teunbrand),
-  [\#6695](https://github.com/tidyverse/ggplot2/issues/6695))
 
 - The default linetype in
   [`geom_sf()`](https://ggplot2.tidyverse.org/dev/reference/ggsf.md) is
@@ -165,6 +152,15 @@
   ([@teunbrand](https://github.com/teunbrand),
   [\#6325](https://github.com/tidyverse/ggplot2/issues/6325)).
 
+## ggplot2 4.0.5
+
+CRAN release: 2026-12-03
+
+This is a hotfix release to fix fallout from version 4.0.4. \* Plots and
+layers again accept aesthetic mappings reclassed as `uneval` by
+extensions when using S7 1.0.0
+([@t-kalinowski](https://github.com/t-kalinowski)).
+
 ## ggplot2 4.0.4
 
 CRAN release: 2026-11-13
@@ -211,6 +207,11 @@ versions.
   no longer captures
   [`rlang::list2()`](https://rlang.r-lib.org/reference/list2.html) at
   build time.
+- Implemented [`as.list()`](https://rdrr.io/r/base/list.html) and
+  [`S7::convert()`](https://rconsortium.github.io/S7/reference/convert.html)
+  methods for lists and classes in ggplot2
+  ([@teunbrand](https://github.com/teunbrand),
+  [\#6695](https://github.com/tidyverse/ggplot2/issues/6695))
 
 ## ggplot2 4.0.1
 

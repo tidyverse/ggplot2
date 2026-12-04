@@ -138,7 +138,8 @@ add_el$text
 #>  @ vjust        : num 0.5
 #>  @ angle        : num 0
 #>  @ lineheight   : num 0.9
-#>  @ margin       : <ggplot2::margin> num [1:4] 0 0 0 0
+#>  @ margin       : <ggplot2::margin> 'simpleUnit' num [1:4] 0points 0points 0points 0points
+#>  .. - attr(*, "unit")= int 8
 #>  @ debug        : logi FALSE
 #>  @ inherit.blank: logi FALSE
 
