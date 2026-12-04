@@ -1,5 +1,9 @@
 # ggplot2 (development version)
 
+* The `mpg` documentation identifies the U.S. Environmental Protection Agency
+  as the data source and specifies U.S. gallons for `cty` and `hwy`
+  (@M-Colley, #6898).
+
 * Faceting by a named vector no longer partially matches the `names` attribute
   in place of the `n` attribute (@taekop, #6891).
 
