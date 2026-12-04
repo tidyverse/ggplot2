@@ -1,3 +1,5 @@
+# ggplot2 (development version)
+
 # ggplot2 4.0.5
 
 This is a hotfix release to fix fallout from version 4.0.4.
