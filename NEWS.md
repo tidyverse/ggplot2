@@ -4,8 +4,6 @@
   as the data source and specifies U.S. gallons for `cty` and `hwy`
   (@M-Colley, #6898).
 
-* Updates for compatibility with S7 > 0.2.2.
- 
 * Faceting by a named vector no longer partially matches the `names` attribute
   in place of the `n` attribute (@taekop, #6891).
 
@@ -25,14 +23,11 @@
 * (internal) Secondary axis tests now meaningfully assert break positions.
   Misplaced parentheses previously made the tolerance checks one-sided, and
   four position checks were tautological self-comparisons (@sims1253).
-* `make_constructor()` no longer captures `rlang::list2()` at build time.
 * The `arrow` and `arrow.fill` arguments are now available in 
   `geom_linerange()` and `geom_pointrange()` layers (@teunbrand, #6481).
 * (internal) `zeroGrob()` now returns a `grid::nullGrob()` (#6390).
 * `stat_ydensity()` now only requires the `x` or `y` aesthetic. The other will
   be populated with 0, similar to `stat_boxplot()` (@teunbrand, #6600)
-* Implemented `as.list()` and `S7::convert()` methods for lists and classes in ggplot2 
-  (@teunbrand, #6695)
 * The default linetype in `geom_sf()` is derived from `geom_polygon()` for 
   polygons and from `geom_line()` for (multi)linestrings (@teunbrand, #6543).
 * Using infinite `radius` aesthetic in `geom_spoke()` now throws a warning 
@@ -68,6 +63,12 @@
 * New `stat_chain()` to combine multiple stat computations. It comes with a 
   `link_stat()` helper to feed parameters and mappings (@teunbrand, #6325).
   
+# ggplot2 4.0.5
+
+This is a hotfix release to fix fallout from version 4.0.4.
+* Plots and layers again accept aesthetic mappings reclassed as `uneval`
+  by extensions when using S7 1.0.0 (@t-kalinowski).
+
 # ggplot2 4.0.4
 
 This is a hotfix release anticipating the upcoming changes in the S7 package.
@@ -84,24 +85,26 @@ This is a hotfix release fixing a test, a bug and introducing a feature.
 * Adapt to changes in `rlang::warn_dots_used()` (@lionel-, #6830).
 * Fixed bug where `guide_axis_theta()` didn't anticipate old-style text elements (#6803).
 * `geom_boxplot()`/`stat_boxplot()` gain a `quantile.type` parameter (default `7`)
-  to control the percentile definition used for hinges and median; set `quantile.type = 2`
-  to match SAS's default `PCTLDEF = 5`, enabling parity with SAS boxplots out-of-the-box.
-  (@munoztd0, #6819)
+   to control the percentile definition used for hinges and median; set `quantile.type = 2`
+   to match SAS's default `PCTLDEF = 5`, enabling parity with SAS boxplots out-of-the-box.
+   (@munoztd0, #6819)
 
 # ggplot2 4.0.2
 
 This hotfix release makes ggplot2 more interoperable between rlang versions.
 
 * `make_constructor()` no longer captures `rlang::list2()` at build time.
+* Implemented `as.list()` and `S7::convert()` methods for lists and classes in ggplot2
+  (@teunbrand, #6695)
 
 # ggplot2 4.0.1
 
-This is a smaller patch release focussed on fixing regressions from 4.0.0 and 
+This is a smaller patch release focussed on fixing regressions from 4.0.0 and
 polishing the recent features.
 
 ## Bug fixes
 
-* Fixed regression where `geom_area()` didn't draw panels with single groups 
+* Fixed regression where `geom_area()` didn't draw panels with single groups
   when `stat = "align"` (@teunbrand, #6680)
 * Fixed regression where `position_stack(vjust)` was ignored when there are
   only single groups (#6692)
@@ -113,7 +116,7 @@ polishing the recent features.
   (@mitchelloharawild, #6609).
 * Fixed regression where `scale_{x,y}_*()` threw an error when an expression
   object is set to `labels` argument (@yutannihilation, #6617).
-* Fixed regression where the first (unnamed) argument to colour/fill scales was 
+* Fixed regression where the first (unnamed) argument to colour/fill scales was
   not passed as the `name` argument (@teunbrand, #6623)
 * Fixed issue where vectorised `arrow()`s caused errors in drawing the
   legend glyphs (@teunbrand, #6594)
@@ -129,10 +132,10 @@ polishing the recent features.
 * Allow `stat` in `geom_hline`, `geom_vline`, and `geom_abline`. (@sierrajohnson, #6559)
 * `stat_boxplot()` treats `width` as an optional aesthetic (@Yunuuuu, #6575)
 * The `theme(panel.widths, panel.heights)` setting attempts to preserve the
-  plot's aspect ratio when only one of the two settings is given, and the plot 
+  plot's aspect ratio when only one of the two settings is given, and the plot
   has a single panel (@teunbrand, #6701).
 * Logical values for the linetype aesthetic will be interpreted numerically,
-  so that `linetype = FALSE` becomes 0/'blank' and `linetype = TRUE` becomes 
+  so that `linetype = FALSE` becomes 0/'blank' and `linetype = TRUE` becomes
   1/'solid' (@teunbrand, #6641)
 * Out-of-bounds datapoints used as padding by `stat_align()` now get removed
   silently rather than verbosely (@teunbrand, #6667)
