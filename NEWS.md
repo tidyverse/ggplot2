@@ -1,5 +1,39 @@
 # ggplot2 (development version)
 
+* Layers whose data is entirely removed by scale limits no longer error when
+  the plot has multiple panels (@GuangchuangYu, #6899).
+* `annotate()` now treats the `group` argument as a per-observation aesthetic
+  instead of a fixed parameter, fixing an error when combined with facets
+  (@taekop, #6862).
+* New `theme(axis.ontop)` theme setting to control axis drawing order relative
+  to panel (@teunbrand, #6456).
+* New `stat_boxplot(min.group.n)` argument, which skips drawing the box and
+  whiskers for small groups (@teunbrand based on code by @dicook, #6776)
+* Fixed wording of warning emitted by `remove missing()` when non-finite values
+  are removed: it now reads "non-finite values or values outside the scale
+  range" instead of "non-finite outside the scale range" (@osorensen).
+* (internal) Secondary axis tests now meaningfully assert break positions.
+  Misplaced parentheses previously made the tolerance checks one-sided, and
+  four position checks were tautological self-comparisons (@sims1253).
+* The `arrow` and `arrow.fill` arguments are now available in
+  `geom_linerange()` and `geom_pointrange()` layers (@teunbrand, #6481).
+* (internal) `zeroGrob()` now returns a `grid::nullGrob()` (#6390).
+* `stat_ydensity()` now only requires the `x` or `y` aesthetic. The other will
+  be populated with 0, similar to `stat_boxplot()` (@teunbrand, #6600)
+* New `geom_smooth(band.colour, band.linetype, band.linewidth)` arguments
+  control graphical parameters of the (confidence) band (@teunbrand, #6551)
+* `theme(strip.placement.x)` and `theme(strip.placement.y)` can be used for more
+  granular control of strip placement when facetting. These have existed for some
+  time but were not previously documented (@arcresu, #6827).
+* Added support for weighted quantiles in `geom_violin()` (@hughjonesd, #6853)
+* The `dir` argument of `facet_wrap()` is now documented with all
+  eight two-letter codes, clarifying their starting corner and fill
+  order (@CuiweiG, #6837).
+* Fixed bug in `width` computation when `position_dodge(preserve = "single")`
+  had duplicated `order` aesthetic values (@teunbrand, #6775).
+* New `stat_chain()` to combine multiple stat computations. It comes with a
+  `link_stat()` helper to feed parameters and mappings (@teunbrand, #6325).
+
 # ggplot2 4.0.5
 
 This is a hotfix release to fix fallout from version 4.0.4.
