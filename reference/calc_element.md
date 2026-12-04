@@ -52,7 +52,8 @@ calc_element('text', t)
 #>  @ vjust        : num 0.5
 #>  @ angle        : num 0
 #>  @ lineheight   : num 0.9
-#>  @ margin       : <ggplot2::margin> num [1:4] 0 0 0 0
+#>  @ margin       : <ggplot2::margin> 'simpleUnit' num [1:4] 0points 0points 0points 0points
+#>  .. - attr(*, "unit")= int 8
 #>  @ debug        : logi FALSE
 #>  @ inherit.blank: logi TRUE
 
@@ -70,7 +71,8 @@ t$axis.text.x
 #>  @ vjust        : num 1
 #>  @ angle        : NULL
 #>  @ lineheight   : NULL
-#>  @ margin       : <ggplot2::margin> num [1:4] 2.2 0 0 0
+#>  @ margin       : <ggplot2::margin> 'simpleUnit' num [1:4] 2.2points 0points 0points 0points
+#>  .. - attr(*, "unit")= int 8
 #>  @ debug        : NULL
 #>  @ inherit.blank: logi TRUE
 calc_element('axis.text.x', t, verbose = TRUE)
@@ -92,7 +94,8 @@ calc_element('axis.text.x', t, verbose = TRUE)
 #>  @ vjust        : num 1
 #>  @ angle        : num 0
 #>  @ lineheight   : num 0.9
-#>  @ margin       : <ggplot2::margin> num [1:4] 2.2 0 0 0
+#>  @ margin       : <ggplot2::margin> 'simpleUnit' num [1:4] 2.2points 0points 0points 0points
+#>  .. - attr(*, "unit")= int 8
 #>  @ debug        : logi FALSE
 #>  @ inherit.blank: logi TRUE
 
@@ -111,7 +114,8 @@ t$axis.text.x
 #>  @ vjust        : num 1
 #>  @ angle        : NULL
 #>  @ lineheight   : NULL
-#>  @ margin       : <ggplot2::margin> num [1:4] 2.2 0 0 0
+#>  @ margin       : <ggplot2::margin> 'simpleUnit' num [1:4] 2.2points 0points 0points 0points
+#>  .. - attr(*, "unit")= int 8
 #>  @ debug        : NULL
 #>  @ inherit.blank: logi TRUE
 t$axis.text
@@ -143,7 +147,8 @@ t$text
 #>  @ vjust        : num 0.5
 #>  @ angle        : num 0
 #>  @ lineheight   : num 0.9
-#>  @ margin       : <ggplot2::margin> num [1:4] 0 0 0 0
+#>  @ margin       : <ggplot2::margin> 'simpleUnit' num [1:4] 0points 0points 0points 0points
+#>  .. - attr(*, "unit")= int 8
 #>  @ debug        : logi FALSE
 #>  @ inherit.blank: logi TRUE
 ```

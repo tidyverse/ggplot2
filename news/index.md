@@ -1,18 +1,29 @@
 # Changelog
 
+## ggplot2 4.0.5
+
+CRAN release: 2026-12-03
+
+This is a hotfix release to fix fallout from version 4.0.4. \* Plots and
+layers again accept aesthetic mappings reclassed as `uneval` by
+extensions when using S7 1.0.0
+([@t-kalinowski](https://github.com/t-kalinowski)).
+
 ## ggplot2 4.0.4
 
 CRAN release: 2026-11-13
 
 This is a hotfix release anticipating the upcoming changes in the S7
-package.
-
-- Updates for compatibility with S7 \> 0.2.2
-  ([\#6914](https://github.com/tidyverse/ggplot2/issues/6914)).
-- S7 subclasses now inherit legacy ‘compatibility names’ in their class
-  definitions
-  ([\#6915](https://github.com/tidyverse/ggplot2/issues/6915)).
-- Fixed NOTE on CRAN in R-devel.
+package. \* Faceting by a named vector no longer partially matches the
+`names` attribute in place of the `n` attribute
+([@taekop](https://github.com/taekop),
+[\#6891](https://github.com/tidyverse/ggplot2/issues/6891)). \* Updates
+for compatibility with S7 \> 0.2.2
+([\#6914](https://github.com/tidyverse/ggplot2/issues/6914)). \* S7
+subclasses now inherit legacy ‘compatibility names’ in their class
+definitions
+([\#6915](https://github.com/tidyverse/ggplot2/issues/6915)). \* Fixed
+NOTE on CRAN in R-devel.
 
 ## ggplot2 4.0.3
 
