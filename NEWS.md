@@ -1,5 +1,8 @@
 # ggplot2 (development version)
 
+* Scale documentation now formats transformation names such as `"log10"` and
+  `"sqrt"` as R string literals (@Armubakh, #6897).
+
 * Faceting by a named vector no longer partially matches the `names` attribute
   in place of the `n` attribute (@taekop, #6891).
 

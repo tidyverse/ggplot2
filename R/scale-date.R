@@ -316,7 +316,8 @@ scale_y_time <- function(
 #' @inheritParams scale_x_datetime
 #' @inheritParams continuous_scale
 #' @param trans For date/time scales, the name of a date/time transformation or
-#'   the object itself. Built-in transformations include "hms", "date" and "time".
+#'   the object itself. Built-in transformations include `"hms"`, `"date"` and
+#'   `"time"`.
 #' @inheritDotParams continuous_scale -aesthetics -trans -palette -breaks -minor_breaks -labels -guide
 #'
 #' @export
