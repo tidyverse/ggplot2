@@ -126,10 +126,10 @@ expand the scale by 5\% on each side for continuous variables, and by
 \item{na.value}{Missing values will be replaced with this value.}
 
 \item{transform}{For continuous scales, the name of a transformation object
-or the object itself. Built-in transformations include "asn", "atanh",
-"boxcox", "date", "exp", "hms", "identity", "log", "log10", "log1p", "log2",
-"logit", "modulus", "probability", "probit", "pseudo_log", "reciprocal",
-"reverse", "sqrt" and "time".
+or the object itself. Built-in transformations include \code{"asn"}, \code{"atanh"},
+\code{"boxcox"}, \code{"date"}, \code{"exp"}, \code{"hms"}, \code{"identity"}, \code{"log"}, \code{"log10"},
+\code{"log1p"}, \code{"log2"}, \code{"logit"}, \code{"modulus"}, \code{"probability"}, \code{"probit"},
+\code{"pseudo_log"}, \code{"reciprocal"}, \code{"reverse"}, \code{"sqrt"} and \code{"time"}.
 
 A transformation object bundles together a transform, its inverse,
 and methods for generating breaks and labels. Transformation objects
