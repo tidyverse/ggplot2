@@ -66,7 +66,11 @@ We'll start by creating a very simple stat: one that gives the convex hull (the 
 #| label: chull
 StatChull <- ggproto("StatChull", Stat,
   compute_group = function(data, scales) {
-    data[chull(data$x, data$y), , drop = FALSE]
+
+    chull_row_ids <- chull(data$x, data$y)
+
+    data[chull_row_ids, , drop = FALSE]
+
   },
   
   required_aes = c("x", "y")
@@ -93,12 +97,14 @@ stat_chull <- function(mapping = NULL, data = NULL, geom = "polygon",
 
 (Note that if you're writing this in your own package, you'll either need to call `ggplot2::layer()` explicitly, or import the `layer()` function into your package namespace.)
 
-If you have standard expectations of a constructor with no side effects (e.g. checking arguments), you can also use the `make_constructor()` function to build one for you. There is no sensible default geom for a stat, so you have to set the default one yourself.
+If you have standard expectations of a constructor with no side effects (e.g. checking arguments), you can also use the `make_constructor()` function to build one for you. There is no sensible default geom for a stat, so you have to set the default one yourself.  
 
 ```{r}
 stat_chull <- make_constructor(StatChull, geom = "polygon")
+
 print(stat_chull)
 ```
+
 Once we have a layer function we can try our new stat:
 
 ```{r}
@@ -108,11 +114,30 @@ Once we have a layer function we can try our new stat:
 ggplot(mpg, aes(displ, hwy)) + 
   geom_point() + 
   stat_chull(fill = NA, colour = "black")
+
 ```
 
-(We'll see later how to change the defaults of the geom so that you don't need to specify `fill = NA` every time.)
+At this point, because 'most users are accustomed to adding geoms, not stats, when building up a plot' you might consider using make_constructor() to create an geom alias for your stat.
+
+```{r}
+geom_chull <- make_constructor(GeomPolygon, stat = "chull")
+
+print(geom_chull)
+```
+
+The geom can be used interchangeably with the stat.  We'll see later how to change the defaults of the geom so that you don't need to specify `fill = NA` every time.
+
+```{r}
+#| fig.alt: "Scatterplot of engine displacement versus highway miles per
+#|  gallon, for 234 cars. The convex hull of all the points is marked by a 
+#|  polygon with no fill."
+ggplot(mpg, aes(displ, hwy)) + 
+  geom_point() + 
+  geom_chull(fill = NA, colour = "black")
+```
 
 Once we've written this basic object, ggplot2 gives a lot for free. For example, ggplot2 automatically preserves aesthetics that are constant within each group:
+
 
 ```{r}
 #| fig.alt: "Scatterplot of engine displacement versus highway miles per
@@ -124,7 +149,7 @@ ggplot(mpg, aes(displ, hwy, colour = drv)) +
   stat_chull(fill = NA)
 ```
 
-We can also override the default geom to display the convex hull in a different way:
+When using `stat_chull()` (but not geom_chull() as the geom is fixed), we can also override the default geom to display the convex hull in a different way:
 
 ```{r}
 #| fig.alt: "Scatterplot of engine displacement versus highway miles per
