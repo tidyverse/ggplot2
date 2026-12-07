@@ -489,13 +489,26 @@ You might want to compare this to the real `GeomPolygon`. You'll see it override
 
 Sometimes you just want to make a small modification to an existing geom. In this case, rather than inheriting from `Geom` you can inherit from an existing subclass. For example, we might want to change the defaults for `GeomPolygon` to work better with `StatChull`:
 
+This can be done by peaking at `default_aes` GeomPolygon...
+
+```{r}
+GeomPolygon$default_aes
+```
+
+... and modifying the aesthetic according to the desired outcome.
+
 ```{r}
 #| fig.alt: "Scatterplot of engine displacement versus highway miles per
 #|  gallon, for 234 cars. The convex hull of all the points is marked by a 
 #|  polygon with no fill."
 GeomPolygonHollow <- ggproto("GeomPolygonHollow", GeomPolygon,
-  default_aes = aes(colour = "black", fill = NA, linewidth = 0.5, linetype = 1,
-    alpha = NA)
+  default_aes = aes(colour = from_theme(colour %||% NA), 
+                    fill = NA, 
+                    linewidth = from_theme(borderwidth), 
+                    linetype = from_theme(bordertype),
+                    alpha = NA, 
+                    subgroup = NULL
+                   )
   )
 
 geom_chull <- make_constructor(GeomPolygonHollow, stat = "chull")
