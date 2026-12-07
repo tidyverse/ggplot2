@@ -430,7 +430,7 @@ The following code makes a simplified version of `GeomPolygon`:
 #|  gallon, for 234 cars. The convex hulls of points, grouped by 7 types of 
 #|  cars, are displayed as multiple polygons with no fill, but the outer line is 
 #|  coloured by the type."
-GeomSimplePolygon <- ggproto("GeomPolygon", Geom,
+GeomSimplePolygon <- ggproto("GeomSimplePolygon", Geom,
   required_aes = c("x", "y"),
   
   default_aes = aes(
