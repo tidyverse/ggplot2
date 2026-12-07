@@ -93,7 +93,7 @@ stat_chull <- function(mapping = NULL, data = NULL, geom = "polygon",
 
 (Note that if you're writing this in your own package, you'll either need to call `ggplot2::layer()` explicitly, or import the `layer()` function into your package namespace.)
 
-If you have standard expectations of a constructor with no side effects (e.g. checking arguments), you can also use the `make_constructor()` function to build one for you. There is no sensible default geom for a stat, so you have to set the default one yourself.
+If you have standard expectations of a constructor with no side effects (e.g. checking arguments), you can also use the `make_constructor()` function to build one for you. It is also up to you to specify a sensible geom for your stat.
 
 ```{r}
 stat_chull <- make_constructor(StatChull, geom = "polygon")
