@@ -1,5 +1,8 @@
 # ggplot2 (development version)
 
+* `annotation_logticks()` no longer warns about a logical index of the wrong
+  length on R-devel (@SAY-5, #6906).
+
 * Faceting by a named vector no longer partially matches the `names` attribute
   in place of the `n` attribute (@taekop, #6891).
 
