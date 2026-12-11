@@ -1,5 +1,8 @@
 # ggplot2 (development version)
 
+* `element_grob()` help now links to `element_render()` for rendering a named
+  theme element (@M-Colley, #6949).
+
 * Faceting by a named vector no longer partially matches the `names` attribute
   in place of the `n` attribute (@taekop, #6891).
 

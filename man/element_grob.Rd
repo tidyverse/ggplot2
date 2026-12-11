@@ -13,7 +13,7 @@ element_grob(element, ...)
 usually at least position. See the source code for individual methods.}
 }
 \description{
-The \code{element_grob()} function is vestigial and \code{draw_element()} should
-be used instead.
+Converts a theme element object to a grob. To resolve and render an element
+by name from a theme, use \code{\link[=element_render]{element_render()}}.
 }
 \keyword{internal}
