@@ -19,6 +19,9 @@
 #' @param x,y,xmin,ymin,xmax,ymax,xend,yend positioning aesthetics -
 #'   you must specify at least one of these.
 #' @param group group aesthetic
+#' @param layout Panel selection passed to [layer()]. For example, use a vector
+#'   of panel numbers to draw the annotation in those panels. See the layer
+#'   layout section of [facet_wrap()] or [facet_grid()] for supported values.
 #' @inheritParams shared_layer_parameters
 #' @seealso
 #' The `r link_book("custom annotations section", "annotations#sec-custom-annotations")`
@@ -52,7 +55,8 @@ annotate <- function(
   yend = NULL,
   group = NULL,
   ...,
-  na.rm = FALSE
+  na.rm = FALSE,
+  layout = NULL
 ) {
   if (is_string(geom, c("abline", "hline", "vline"))) {
     cli::cli_warn(c(
@@ -108,6 +112,7 @@ annotate <- function(
     position = PositionIdentity,
     data = data,
     mapping = aes_all(names(data)),
+    layout = layout,
     inherit.aes = FALSE,
     show.legend = FALSE
   )

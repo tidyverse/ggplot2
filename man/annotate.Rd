@@ -16,7 +16,8 @@ annotate(
   yend = NULL,
   group = NULL,
   ...,
-  na.rm = FALSE
+  na.rm = FALSE,
+  layout = NULL
 )
 }
 \arguments{
@@ -57,6 +58,10 @@ which parameters it can accept.
 
 \item{na.rm}{If \code{FALSE}, the default, missing values are removed with a warning. If
 \code{TRUE}, missing values are silently removed.}
+
+\item{layout}{Panel selection passed to \code{\link[=layer]{layer()}}. For example, use a vector
+of panel numbers to draw the annotation in those panels. See the layer
+layout section of \code{\link[=facet_wrap]{facet_wrap()}} or \code{\link[=facet_grid]{facet_grid()}} for supported values.}
 }
 \description{
 This function adds geoms to a plot, but unlike a typical geom function,
