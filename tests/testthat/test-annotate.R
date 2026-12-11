@@ -53,3 +53,18 @@ test_that("annotate() treats `group` as a per-observation aesthetic (#6862)", {
   expect_no_error(ld <- get_layer_data(p, 2))
   expect_equal(ld$group, rep(1:2, 2))
 })
+
+test_that("annotate() can select multiple facet panels", {
+  df <- data.frame(x = 1:3, y = 1:3, panel = letters[1:3])
+  p <- ggplot(df, aes(x, y)) +
+    geom_point() +
+    facet_wrap(vars(panel))
+
+  for (layout in list(c(1L, 3L), c(1, 3))) {
+    annotation <- annotate("point", x = 1:4, y = 5:8, layout = layout)
+    ld <- get_layer_data(p + annotation, 2)
+    expect_identical(as.integer(ld$PANEL), rep(c(1L, 3L), each = 4L))
+    expect_equal(ld$x, rep(1:4, 2))
+    expect_equal(ld$y, rep(5:8, 2))
+  }
+})
