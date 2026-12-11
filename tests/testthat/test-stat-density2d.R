@@ -1,5 +1,13 @@
 skip_if_not_installed("MASS")
 
+test_that("contoured density layers can be stacked", {
+  p <- ggplot(faithful, aes(eruptions, waiting))
+  expect_no_warning(get_layer_data(p + geom_density_2d(position = "stack")))
+  expect_no_warning(get_layer_data(
+    p + geom_density_2d_filled(position = "stack")
+  ))
+})
+
 test_that("uses scale limits, not data limits", {
   base <- ggplot(mtcars, aes(wt, mpg)) +
     stat_density_2d() +

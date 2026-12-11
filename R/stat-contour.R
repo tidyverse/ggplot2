@@ -20,6 +20,11 @@ StatContour <- ggproto(
     contour_deduplicate(data)
   },
 
+  compute_layer = function(self, data, params, layout) {
+    contours <- ggproto_parent(Stat, self)$compute_layer(data, params, layout)
+    contour_group_ids(contours)
+  },
+
   compute_group = function(
     data,
     scales,
@@ -56,21 +61,9 @@ StatContour <- ggproto(
 #' @export
 StatContourFilled <- ggproto(
   "StatContourFilled",
-  Stat,
+  StatContour,
 
-  required_aes = c("x", "y", "z"),
   default_aes = aes(order = after_stat(level), fill = after_stat(level)),
-  # z and weight get dropped during statistical transformation
-  dropped_aes = c("z", "weight"),
-
-  setup_params = function(data, params) {
-    params$z.range <- range(data$z, na.rm = TRUE, finite = TRUE)
-    params
-  },
-
-  setup_data = function(data, params) {
-    contour_deduplicate(data)
-  },
 
   compute_group = function(
     data,
@@ -300,6 +293,15 @@ iso_to_geom <- function(iso, group = 1, geom = "path") {
     subgroup = ids,
     .size = length(xs)
   )
+}
+
+contour_group_ids <- function(data) {
+  # Keep group labels until the layer is combined so IDs are consistent across
+  # input groups and panels. Position adjustments use numeric IDs.
+  if (is.factor(data$group)) {
+    data$group <- as.integer(data$group)
+  }
+  data
 }
 
 #' Pretty isoband level names

@@ -66,6 +66,27 @@ test_that("geom_contour() and stat_contour() result in identical layer data", {
   expect_identical(get_layer_data(p1), get_layer_data(p2))
 })
 
+test_that("contour pieces retain distinct integer groups when stacked", {
+  grid <- expand.grid(x = 1:3, y = 1:3, series = c("a", "b"))
+  grid$z <- grid$x + grid$y
+  data <- rbind(
+    transform(grid, panel = "all"),
+    transform(grid[grid$series == "b", ], panel = "one")
+  )
+  p <- ggplot(data, aes(x, y, z = z, colour = series)) +
+    facet_wrap(vars(panel))
+
+  for (geom in list(geom_contour, geom_contour_filled)) {
+    layer <- geom(breaks = c(2, 3.5, 4.5, 6), position = "stack")
+    expect_no_warning(result <- get_layer_data(p + layer))
+    expect_identical(result$group, as.integer(result$group))
+    groups <- unique(result[c("group", "colour", "piece")])
+    expect_gt(nrow(groups), 2)
+    expect_identical(anyDuplicated(groups$group), 0L)
+    expect_identical(anyDuplicated(groups[c("colour", "piece")]), 0L)
+  }
+})
+
 test_that("basic stat_contour() plot builds", {
   p <- ggplot(faithfuld, aes(waiting, eruptions)) +
     geom_contour(aes(z = density, col = factor(after_stat(level))))

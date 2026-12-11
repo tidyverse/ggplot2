@@ -63,7 +63,7 @@ StatDensity2d <- ggproto(
       "count"
     )
 
-    dapply(data, "PANEL", function(data) {
+    contours <- dapply(data, "PANEL", function(data) {
       scales <- layout$get_scales(data$PANEL[1])
       try_fetch(
         inject(contour_stat$compute_panel(
@@ -80,6 +80,7 @@ StatDensity2d <- ggproto(
         }
       )
     })
+    contour_group_ids(contours)
   },
 
   compute_group = function(

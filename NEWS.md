@@ -1,5 +1,8 @@
 # ggplot2 (development version)
 
+* Contour and contoured density layers now produce integer group IDs, so they
+  work with position adjustments such as `position_stack()` (@M-Colley, #6838).
+
 * Faceting by a named vector no longer partially matches the `names` attribute
   in place of the `n` attribute (@taekop, #6891).
 
