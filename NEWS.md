@@ -1,5 +1,8 @@
 # ggplot2 (development version)
 
+* `geom_rug()` now identifies missing position aesthetics when drawing a
+  one-axis rug in polar coordinates (@M-Colley, #6794).
+
 * Faceting by a named vector no longer partially matches the `names` attribute
   in place of the `n` attribute (@taekop, #6891).
 

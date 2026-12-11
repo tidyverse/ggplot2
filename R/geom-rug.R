@@ -19,6 +19,17 @@ GeomRug <- ggproto(
   ) {
     data <- fix_linewidth(data, snake_class(self))
     check_inherits(length, "unit")
+    if (
+      inherits(coord, c("CoordPolar", "CoordRadial")) &&
+      !all(c("x", "y") %in% names(data)) &&
+      !is_transform_immune(data, snake_class(coord))
+    ) {
+      cli::cli_abort(c(
+        "{.fn {snake_class(self)}} needs both the {.field x} and {.field y} aesthetics in polar coordinates.",
+        i = "Map both aesthetics or use {.fn coord_cartesian} for a one-axis rug."
+      ))
+    }
+
     rugs <- list()
     data <- coord$transform(data, panel_params)
 

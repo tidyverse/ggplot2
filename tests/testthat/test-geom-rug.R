@@ -52,3 +52,20 @@ test_that("geom_rug() warns about missing values when na.rm = FALSE", {
   expect_snapshot_warning(ggplotGrob(p1))
   expect_no_warning(ggplotGrob(p2))
 })
+
+test_that("one-axis rugs give a useful error in polar coordinates", {
+  plot <- ggplot(data.frame(x = 1:3, y = 1:3), aes(x, y)) +
+    geom_point()
+  rug_x <- geom_rug(aes(y = NULL), sides = "b")
+  rug_y <- geom_rug(aes(x = NULL), sides = "l")
+  expected_error <- "needs both.*aesthetics"
+
+  expect_error(ggplotGrob(plot + rug_x + coord_radial()), expected_error)
+  expect_error(ggplotGrob(plot + rug_y + coord_radial()), expected_error)
+  expect_error(ggplotGrob(plot + rug_x + coord_polar()), expected_error)
+
+  expect_no_error(ggplotGrob(plot + rug_x))
+  expect_no_error(ggplotGrob(plot + rug_y))
+  expect_no_error(ggplotGrob(plot + geom_rug() + coord_radial()))
+  expect_no_error(ggplotGrob(plot + geom_rug() + coord_polar()))
+})
