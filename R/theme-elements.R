@@ -628,8 +628,8 @@ element_render <- function(theme, element, ..., name = NULL) {
 
 #' Generate grid grob from theme element
 #'
-#' The `element_grob()` function is vestigial and `draw_element()` should
-#' be used instead.
+#' Converts a theme element object to a grob. To resolve and render an element
+#' by name from a theme, use [`element_render()`].
 #'
 #' @param element Theme element, i.e. `element_rect` or similar.
 #' @param ... Other arguments to control specific of rendering. This is
