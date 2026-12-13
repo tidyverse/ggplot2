@@ -92,7 +92,7 @@ GeomCrossbar <- ggproto(
     alpha = NA
   ),
 
-  required_aes = c("x", "y", "ymin|xmin", "ymax|xmax"),
+  required_aes = c("x|y", "ymin|xmin", "ymax|xmax"),
 
   draw_key = draw_key_crossbar,
 
@@ -112,6 +112,10 @@ GeomCrossbar <- ggproto(
     data <- fix_linewidth(data, snake_class(self))
     data <- flip_data(data, flipped_aes)
 
+    # `y` is optional: without it, only the box is drawn
+    has_middle <- !is.null(data$y) && !all(is.na(data$y))
+    data$y <- data$y %||% NA_real_
+
     middle <- transform(
       data,
       x = xmin,
@@ -122,7 +126,8 @@ GeomCrossbar <- ggproto(
     )
     middle <- data_frame0(!!!defaults(compact(middle_gp), middle))
 
-    has_notch <- !is.null(data$ynotchlower) &&
+    has_notch <- has_middle &&
+      !is.null(data$ynotchlower) &&
       !is.null(data$ynotchupper) &&
       !is.na(data$ynotchlower) &&
       !is.na(data$ynotchupper)
@@ -202,13 +207,15 @@ GeomCrossbar <- ggproto(
             lineend = lineend,
             linejoin = linejoin
           ),
-          GeomSegment$draw_panel(
-            middle,
-            panel_params,
-            coord,
-            lineend = lineend,
-            linejoin = linejoin
-          )
+          if (has_middle) {
+            GeomSegment$draw_panel(
+              middle,
+              panel_params,
+              coord,
+              lineend = lineend,
+              linejoin = linejoin
+            )
+          }
         )
       )
     )

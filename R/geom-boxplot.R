@@ -350,7 +350,9 @@ GeomBoxplot <- ggproto(
       outliers <- flip_data(outliers, flipped_aes)
       outliers_grob <- GeomPoint$draw_panel(outliers, panel_params, coord)
       if (
-        is.na(data$middle[1]) && is.na(data$lower[1]) && is.na(data$upper[1])
+        is.na(data$middle[1] %||% NA) &&
+          is.na(data$lower[1]) &&
+          is.na(data$upper[1])
       ) {
         return(ggname("geom_boxplot", grobTree(outliers_grob)))
       }
@@ -374,7 +376,7 @@ GeomBoxplot <- ggproto(
 
     box <- transform(
       data,
-      y = middle,
+      y = data$middle %||% NA_real_,
       ymax = upper,
       ymin = lower,
       ynotchlower = ifelse(notch, notchlower, NA),
@@ -451,10 +453,11 @@ GeomBoxplot <- ggproto(
     "x|y",
     "lower|xlower",
     "upper|xupper",
-    "middle|xmiddle",
     "ymin|xmin",
     "ymax|xmax"
   ),
+
+  optional_aes = c("middle", "xmiddle"),
 
   rename_size = TRUE
 )
