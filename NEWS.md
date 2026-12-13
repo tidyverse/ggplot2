@@ -1,5 +1,9 @@
 # ggplot2 (development version)
 
+* `ggsave()` now reads `%%` in the directory of `filename` as a single `%`,
+  matching graphics devices, so `create.dir = TRUE` no longer creates a second
+  directory (@M-Colley, #6857).
+
 * Faceting by a named vector no longer partially matches the `names` attribute
   in place of the `n` attribute (@taekop, #6891).
 
