@@ -1,5 +1,10 @@
 # ggplot2 (development version)
 
+* `middle` is an optional aesthetic in `geom_boxplot()` and `y` is optional in
+  `geom_crossbar()`. Without it, only the box is drawn, which allows
+  candlestick-like charts with `geom_boxplot(stat = "identity")`
+  (@M-Colley, #6780).
+
 * Faceting by a named vector no longer partially matches the `names` attribute
   in place of the `n` attribute (@taekop, #6891).
 

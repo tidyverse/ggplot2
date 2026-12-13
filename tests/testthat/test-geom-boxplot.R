@@ -142,3 +142,67 @@ test_that("quantile.type = 7 matches default behavior (backward compatible)", {
   expect_equal(d_default$middle, d_t7$middle)
   expect_equal(d_default$upper, d_t7$upper)
 })
+
+test_that("geom_boxplot(stat = 'identity') works without middle (#6780)", {
+  # The whiskers are one segments grob, the median line is a second one
+  n_segments <- function(p) {
+    ls <- grid::grid.ls(get_layer_grob(p)[[1]], print = FALSE)
+    sum(grepl("segments", ls$name))
+  }
+
+  df <- data_frame(x = "A", lower = 1, upper = 3, ymin = 0, ymax = 4)
+  p <- ggplot(
+    df,
+    aes(x, lower = lower, upper = upper, ymin = ymin, ymax = ymax)
+  )
+  expect_no_error(ggplot_build(p + geom_boxplot(stat = "identity")))
+  expect_equal(n_segments(p + geom_boxplot(stat = "identity")), 1)
+
+  df$middle <- 2
+  p <- ggplot(
+    df,
+    aes(x, lower = lower, upper = upper, ymin = ymin, ymax = ymax)
+  )
+  expect_equal(
+    n_segments(p + geom_boxplot(aes(middle = middle), stat = "identity")),
+    2
+  )
+
+  # Horizontal orientation
+  df <- data_frame(y = "A", xlower = 1, xupper = 3, xmin = 0, xmax = 4)
+  p <- ggplot(
+    df,
+    aes(y = y, xlower = xlower, xupper = xupper, xmin = xmin, xmax = xmax)
+  )
+  p <- p + geom_boxplot(stat = "identity")
+  expect_true(get_layer_data(p)$flipped_aes)
+  expect_equal(n_segments(p), 1)
+
+  df$xmiddle <- 2
+  p <- ggplot(
+    df,
+    aes(y = y, xlower = xlower, xupper = xupper, xmin = xmin, xmax = xmax)
+  )
+  p <- p + geom_boxplot(aes(xmiddle = xmiddle), stat = "identity")
+  expect_equal(n_segments(p), 2)
+})
+
+test_that("geom_crossbar() draws only the box without y (#6780)", {
+  n_segments <- function(p) {
+    ls <- grid::grid.ls(get_layer_grob(p)[[1]], print = FALSE)
+    sum(grepl("segments", ls$name))
+  }
+
+  df <- data_frame(x = "A", y = 2, ymin = 1, ymax = 3)
+  p <- ggplot(df, aes(x, ymin = ymin, ymax = ymax))
+  expect_no_error(ggplot_build(p + geom_crossbar()))
+  expect_equal(n_segments(p + geom_crossbar()), 0)
+  expect_equal(n_segments(p + geom_crossbar(aes(y = y))), 1)
+
+  # Horizontal orientation
+  df <- data_frame(y = "A", x = 2, xmin = 1, xmax = 3)
+  p <- ggplot(df, aes(y = y, xmin = xmin, xmax = xmax))
+  expect_true(get_layer_data(p + geom_crossbar())$flipped_aes)
+  expect_equal(n_segments(p + geom_crossbar()), 0)
+  expect_equal(n_segments(p + geom_crossbar(aes(x = x))), 1)
+})

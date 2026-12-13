@@ -312,7 +312,6 @@ box plots. The American Statistician 32, 12-16.
  • \tab \strong{\code{\link[=aes_position]{x}} \emph{or} \code{\link[=aes_position]{y}}} \tab   \cr
  • \tab \strong{\code{lower} \emph{or} \code{xlower}} \tab   \cr
  • \tab \strong{\code{upper} \emph{or} \code{xupper}} \tab   \cr
- • \tab \strong{\code{middle} \emph{or} \code{xmiddle}} \tab   \cr
  • \tab \strong{\code{\link[=aes_position]{ymin}} \emph{or} \code{\link[=aes_position]{xmin}}} \tab   \cr
  • \tab \strong{\code{\link[=aes_position]{ymax}} \emph{or} \code{\link[=aes_position]{xmax}}} \tab   \cr
  • \tab \code{\link[=aes_colour_fill_alpha]{alpha}} \tab → \code{NA} \cr
@@ -321,10 +320,12 @@ box plots. The American Statistician 32, 12-16.
  • \tab \code{\link[=aes_group_order]{group}} \tab → inferred \cr
  • \tab \code{\link[=aes_linetype_size_shape]{linetype}} \tab → via \code{theme()} \cr
  • \tab \code{\link[=aes_linetype_size_shape]{linewidth}} \tab → via \code{theme()} \cr
+ • \tab \code{middle} \tab   \cr
  • \tab \code{\link[=aes_linetype_size_shape]{shape}} \tab → via \code{theme()} \cr
  • \tab \code{\link[=aes_linetype_size_shape]{size}} \tab → via \code{theme()} \cr
  • \tab \code{weight} \tab → \code{1} \cr
  • \tab \code{width} \tab → \code{0.9} \cr
+ • \tab \code{xmiddle} \tab   \cr
 }
 
 Learn more about setting these aesthetics in \code{vignette("ggplot2-specs")}.
