@@ -110,3 +110,18 @@ test_that("binned scales can calculate breaks for zero-width data", {
   scale$train(c(1, 1))
   expect_equal(scale$get_breaks(), c(0.95, 1.05))
 })
+
+test_that("binned scales ignore manual breaks outside of the data range (#6806)", {
+  p <- ggplot(mtcars, aes(mpg, hp, colour = disp)) +
+    geom_point() +
+    scale_colour_binned(breaks = c(0, 100, 150, 200, 500))
+  colour <- get_layer_data(p)$colour
+  expect_false(anyNA(colour))
+  expect_false(any(colour == "grey50"))
+
+  # The result matches using the in-range breaks only
+  p2 <- ggplot(mtcars, aes(mpg, hp, colour = disp)) +
+    geom_point() +
+    scale_colour_binned(breaks = c(100, 150, 200))
+  expect_equal(colour, get_layer_data(p2)$colour)
+})

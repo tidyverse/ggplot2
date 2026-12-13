@@ -1649,6 +1649,8 @@ ScaleBinned <- ggproto(
       x
     } else {
       breaks <- self$get_breaks(limits)
+      # Out-of-bounds breaks would create bins that have no data
+      breaks <- oob_discard(breaks, range(limits))
       breaks <- sort(unique0(c(limits[1], breaks, limits[2])))
 
       x <- self$rescale(self$oob(x, range = limits), limits)
