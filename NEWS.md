@@ -1,5 +1,8 @@
 # ggplot2 (development version)
 
+* Binned scales no longer map the lowest or highest data values to `na.value`
+  when manual `breaks` lie outside the limits (@M-Colley, #6806).
+
 * Faceting by a named vector no longer partially matches the `names` attribute
   in place of the `n` attribute (@taekop, #6891).
 
