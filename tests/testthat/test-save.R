@@ -28,6 +28,25 @@ test_that("ggsave can create directories", {
   expect_true(dir.exists(dirname(path)))
 })
 
+test_that("ggsave treats `%%` in the directory like graphics devices", {
+  dir <- withr::local_tempdir()
+  withr::local_dir(dir)
+  p <- ggplot(mpg, aes(displ, hwy)) + geom_point()
+
+  # Existing directory with a literal `%`
+  dir.create("a%b")
+  suppressMessages(ggsave("a%%b/test.png", p, device = grDevices::png))
+  expect_true(file.exists("a%b/test.png"))
+  expect_false(dir.exists("a%%b"))
+
+  # Directory is created with a single `%`
+  suppressMessages(
+    ggsave("c%%d/test.png", p, device = grDevices::png, create.dir = TRUE)
+  )
+  expect_true(file.exists("c%d/test.png"))
+  expect_false(dir.exists("c%%d"))
+})
+
 test_that("ggsave restores previous graphics device", {
   # When multiple devices are open, dev.off() restores the next one in the list,
   # not the previously-active one. (#2363)

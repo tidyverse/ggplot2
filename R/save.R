@@ -151,6 +151,10 @@ validate_path <- function(path, filename, create.dir, call = caller_env()) {
     path <- dirname(filename)
   }
 
+  # Graphics devices treat the filename as a format string, so `%%` is
+  # written as `%` on disk. The directory must follow the same rule.
+  path <- gsub("%%", "%", path, fixed = TRUE)
+
   # Happy path: target file is in valid directory
   if (dir.exists(path)) {
     return(filename)
