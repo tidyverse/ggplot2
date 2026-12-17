@@ -1,5 +1,9 @@
 # ggplot2 (development version)
 
+* Legends and other guides no longer include an unrelated function or variable
+  called `title` in their hash when the scale has `name = NULL`, which could
+  change the order of legends between R sessions (@PohpeDJH, #6954).
+
 * Faceting by a named vector no longer partially matches the `names` attribute
   in place of the `n` attribute (@taekop, #6891).
 

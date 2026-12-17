@@ -96,7 +96,7 @@ GuideOld <- ggproto(
     title = waiver(),
     direction = NULL
   ) {
-    params$title <- scale$make_title(params$title, scale$name, title)
+    params["title"] <- list(scale$make_title(params$title, scale$name, title))
     params$direction <- params$direction %||% direction %||% "vertical"
     params <- guide_train(params, scale, aesthetic)
     params
