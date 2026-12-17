@@ -23,7 +23,11 @@
 #' examples section.
 #'
 #' @param filename File name to create on disk.
-#' @param plot Plot to save, defaults to last plot displayed.
+#' @param plot Plot to save, defaults to last plot displayed. A list of plots
+#'   can also be given to write several pages: a multi-page device such as
+#'   `"pdf"` writes them to one file, whereas a device that writes one page per
+#'   file keeps only the last plot unless `filename` contains a page number
+#'   format such as `%03d`.
 #' @param device Device to use. Can either be a device function
 #'   (e.g. [png]), or one of "eps", "ps", "tex" (pictex),
 #'   "pdf", "jpeg", "tiff", "png", "bmp", "svg" or "wmf" (windows only). If

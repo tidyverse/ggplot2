@@ -23,7 +23,11 @@ ggsave(
 \arguments{
 \item{filename}{File name to create on disk.}
 
-\item{plot}{Plot to save, defaults to last plot displayed.}
+\item{plot}{Plot to save, defaults to last plot displayed. A list of plots
+can also be given to write several pages: a multi-page device such as
+\code{"pdf"} writes them to one file, whereas a device that writes one page per
+file keeps only the last plot unless \code{filename} contains a page number
+format such as \verb{\%03d}.}
 
 \item{device}{Device to use. Can either be a device function
 (e.g. \link{png}), or one of "eps", "ps", "tex" (pictex),
