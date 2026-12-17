@@ -165,6 +165,18 @@ test_that("unresolved, modified expressions throw a warning (#6264)", {
   expect_snapshot_warning(ggplot_build(p))
 })
 
+test_that("legend hash does not depend on a global `title` variable (#6954)", {
+  p <- ggplot(mpg, aes(displ, hwy)) +
+    geom_point(aes(shape = "a")) +
+    scale_shape_manual(name = NULL, values = 3)
+  hash <- function(p) ggplot_build(p)@plot@guides$params[[1]]$hash
+
+  before <- hash(p)
+  assign("title", "anything", envir = globalenv())
+  withr::defer(rm("title", envir = globalenv()))
+  expect_identical(hash(p), before)
+})
+
 test_that("legend filters out aesthetics not of length 1", {
   df <- data_frame(x = 1:5, y = 1:5)
   p <- ggplot(df, aes(x, y, colour = factor(x))) +
