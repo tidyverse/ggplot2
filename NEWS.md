@@ -1,5 +1,7 @@
 # ggplot2 (development version)
 
+* `geom_line()` and `geom_path()` draw faster with many groups (@greglum).
+
 * Faceting by a named vector no longer partially matches the `names` attribute
   in place of the `n` attribute (@taekop, #6891).
 

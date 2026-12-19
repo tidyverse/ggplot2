@@ -21,6 +21,9 @@ GeomPath <- ggproto(
     # middle since you expect those to be shown by a break in the line
     aesthetics <- c(self$required_aes, self$non_missing_aes)
     complete <- stats::complete.cases(data[names(data) %in% aesthetics])
+    if (all(complete)) {
+      return(data)
+    }
     kept <- vec_ave(
       complete,
       interaction(data$group, data$PANEL, drop = TRUE),
@@ -63,31 +66,26 @@ GeomPath <- ggproto(
     munched <- coord_munch(coord, data, panel_params)
 
     # Silently drop lines with less than two points, preserving order
-    rows <- vec_ave(seq_len(nrow(munched)), munched$group, length)
-    munched <- munched[rows >= 2, ]
+    group <- munched$group
+    keep <- duplicated(group) | duplicated(group, fromLast = TRUE)
+    munched <- munched[keep, ]
     if (nrow(munched) < 2) {
       return(zeroGrob())
     }
 
-    # Work out whether we should use lines or segments
-    attr <- dapply(munched, "group", function(df) {
-      linetype <- unique0(df$linetype)
-      data_frame0(
-        solid = length(linetype) == 1 &&
-          (identical(linetype, "solid") || linetype == 1),
-        constant = nrow(unique0(df[,
-          names(df) %in% c("alpha", "colour", "linewidth", "linetype")
-        ])) ==
-          1,
-        .size = 1
-      )
-    })
-    solid_lines <- all(attr$solid)
-    constant <- all(attr$constant)
-    if (!solid_lines && !constant) {
-      cli::cli_abort(
-        "{.fn {snake_class(self)}} can't have varying {.field colour}, {.field linewidth}, and/or {.field alpha} along the line when {.field linetype} isn't solid."
-      )
+    # Each group must have just one style to draw it as a polyline.
+    aesthetics <- c("group", "alpha", "colour", "linewidth", "linetype")
+    styles <- unique0(munched[names(munched) %in% aesthetics])
+    constant <- !anyDuplicated(styles$group)
+    if (!constant) {
+      types <- unique0(styles[c("group", "linetype")])
+      solid_lines <- !anyDuplicated(types$group) &&
+        all(types$linetype == "solid" | types$linetype == 1)
+      if (!solid_lines) {
+        cli::cli_abort(
+          "{.fn {snake_class(self)}} can't have varying {.field colour}, {.field linewidth}, and/or {.field alpha} along the line when {.field linetype} isn't solid."
+        )
+      }
     }
 
     # Work out grouping variables for grobs

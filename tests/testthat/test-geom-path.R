@@ -20,6 +20,18 @@ test_that("geom_path() throws meaningful error on bad combination of varying aes
   expect_snapshot_error(ggplotGrob(p))
 })
 
+test_that("path styles can differ between groups but not within dashed lines", {
+  df <- data_frame(x = 1:5, y = 1:5, id = c(1, 1, 2, 2, 3))
+  p <- ggplot(df, aes(x, y, group = id, colour = factor(id))) +
+    geom_line(linetype = 2, show.legend = FALSE)
+  expect_no_error(ggplotGrob(p))
+
+  df$colour <- c("red", "red", "red", "blue", "blue")
+  p <- ggplot(df, aes(x, y, group = id, colour = colour)) +
+    geom_line(linetype = 2)
+  expect_error(ggplotGrob(p), "varying")
+})
+
 test_that("repair_segment_arrow() repairs sensibly", {
   group <- c(1, 1, 1, 1, 2, 2)
 
