@@ -1,5 +1,8 @@
 # ggplot2 (development version)
 
+* `position_dodge2()` is faster for plots with many distinct x positions
+  (@greglum).
+
 * Faceting by a named vector no longer partially matches the `names` attribute
   in place of the `n` attribute (@taekop, #6891).
 

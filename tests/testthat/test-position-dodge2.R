@@ -19,6 +19,13 @@ test_that("single element is rescaled based on n", {
   expect_equal(out$xmax - out$xmin, 0.5)
 })
 
+test_that("dodging preserves unequal widths within each position", {
+  df <- data_frame(xmin = c(0, 1, 6), xmax = c(4, 3, 8))
+  out <- pos_dodge2(df, padding = 0)
+  expect_equal(out$xmin, c(0.5, 2.5, 6))
+  expect_equal(out$xmax, c(2.5, 3.5, 8))
+})
+
 test_that("rectangles are dodged", {
   df <- data_frame(
     xmin = c(1, 3, 6, 11, 13),

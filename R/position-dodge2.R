@@ -134,12 +134,18 @@ pos_dodge2 <- function(df, width, n = NULL, padding = 0.1) {
   # Starting xmin for each group of elements
   starts <- group_sizes$newx - (group_sizes$size / 2)
 
-  # Set the elements in place
+  # Index each group once instead of scanning the data for every position.
+  rows <- split(seq_len(nrow(df)), df$xid)
+  xmin <- df$xmin
+  xmax <- df$xmax
   for (i in seq_along(starts)) {
-    divisions <- cumsum(c(starts[i], df[df$xid == i, "new_width"]))
-    df[df$xid == i, "xmin"] <- divisions[-length(divisions)]
-    df[df$xid == i, "xmax"] <- divisions[-1]
+    idx <- rows[[i]]
+    divisions <- cumsum(c(starts[i], df$new_width[idx]))
+    xmin[idx] <- divisions[-length(divisions)]
+    xmax[idx] <- divisions[-1]
   }
+  df$xmin <- xmin
+  df$xmax <- xmax
 
   # x values get moved to between xmin and xmax
   df$x <- (df$xmin + df$xmax) / 2
