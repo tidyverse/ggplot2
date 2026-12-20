@@ -66,14 +66,12 @@ StatAlign <- ggproto(
     }
     # Sort out multiple observations at the same x
     if (anyDuplicated(data$x)) {
-      data <- dapply(data, "x", function(d) {
-        if (nrow(d) == 1) {
-          return(d)
-        }
-        d <- d[c(1, nrow(d)), ]
-        d$x[1] <- d$x[1] - adjust
-        d
-      })
+      data <- vec_slice(data, order(data$x))
+      first <- !duplicated(data$x)
+      last <- !duplicated(data$x, fromLast = TRUE)
+      # A vertical jump needs only its two endpoints.
+      data$x[first & !last] <- data$x[first & !last] - adjust
+      data <- vec_slice(data, first | last)
     }
     y_val <- stats::approxfun(data$x, data$y)(unique_loc)
     keep <- !is.na(y_val)

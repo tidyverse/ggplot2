@@ -1,5 +1,7 @@
 # ggplot2 (development version)
 
+* `geom_area()` aligns groups faster when x values repeat (@greglum).
+
 * Faceting by a named vector no longer partially matches the `names` attribute
   in place of the `n` attribute (@taekop, #6891).
 

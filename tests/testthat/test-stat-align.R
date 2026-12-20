@@ -18,6 +18,18 @@ test_that("alignment with cliffs works", {
   expect_doppelganger("align two areas with cliff", p)
 })
 
+test_that("alignment retains the first and last values at a repeated x", {
+  df <- data_frame0(x = c(2, 1, 2, 3, 2), y = c(4, 1, 8, 3, 6))
+  out <- StatAlign$compute_group(
+    df,
+    NULL,
+    flipped_aes = FALSE,
+    unique_loc = c(1, 1.9, 2, 3),
+    adjust = 0.1
+  )
+  expect_equal(out$y[!out$align_padding], c(1, 4, 6, 3))
+})
+
 test_that("alignment with negative and positive values works", {
   df <- data_frame0(
     g = rep(c("a", "b"), c(4L, 2L)),
