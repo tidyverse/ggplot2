@@ -73,6 +73,14 @@ test_that("position_fill() handles one group per position case", {
   expect_equal(get_layer_data(p)$y, c(1, 1, 1))
 })
 
+test_that("fill normalises each stack and leaves zero stacks alone", {
+  df <- data_frame0(x = c(1, 2, 3, 1, 2), y = c(3, 2, 0, 1, 2))
+  p <- ggplot(df, aes(x, y)) + geom_col(position = "fill")
+  dat <- get_layer_data(p)
+  expect_equal(dat$ymin, c(0, 0, 0, 0.75, 0.5))
+  expect_equal(dat$ymax, c(0.75, 0.5, 0, 1, 1))
+})
+
 # Visual tests ------------------------------------------------------------
 
 test_that("Stacking produces the expected output", {

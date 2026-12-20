@@ -1,5 +1,7 @@
 # ggplot2 (development version)
 
+* Stacked bars and areas build faster with many x positions (@greglum).
+
 * Faceting by a named vector no longer partially matches the `names` attribute
   in place of the `n` attribute (@taekop, #6891).
 
