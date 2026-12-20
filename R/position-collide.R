@@ -41,6 +41,7 @@ collide <- function(
   name,
   strategy,
   ...,
+  by_x = TRUE,
   check.width = TRUE,
   reverse = FALSE
 ) {
@@ -67,7 +68,9 @@ collide <- function(
     # The American Statistician, 1999.] should be used
   }
 
-  if (!is.null(data$ymax)) {
+  if (!by_x) {
+    data <- strategy(data, ..., width = width)
+  } else if (!is.null(data$ymax)) {
     data <- dapply(data, "xmin", strategy, ..., width = width)
   } else if (!is.null(data$y)) {
     data$ymax <- data$y

@@ -211,6 +211,7 @@ PositionStack <- ggproto(
         NULL,
         "position_stack",
         pos_stack,
+        by_x = length(params$vjust) != 1L,
         vjust = params$vjust,
         fill = params$fill,
         reverse = params$reverse
@@ -222,6 +223,7 @@ PositionStack <- ggproto(
         NULL,
         "position_stack",
         pos_stack,
+        by_x = length(params$vjust) != 1L,
         vjust = params$vjust,
         fill = params$fill,
         reverse = params$reverse
@@ -236,24 +238,30 @@ PositionStack <- ggproto(
 )
 
 pos_stack <- function(df, width, vjust = 1, fill = FALSE) {
-  n <- nrow(df) + 1
+  # collide() has sorted the rows by xmin and group. Only the cumulative
+  # heights need to be computed separately for each stack.
   y <- ifelse(is.na(df$y), 0, df$y)
-  heights <- c(0, cumsum(y))
-
-  if (fill) {
-    total <- abs(heights[length(heights)])
-    if (total > sqrt(.Machine$double.eps)) {
-      heights <- heights / total
+  heights <- vec_ave(y, df$xmin, function(y) {
+    heights <- cumsum(y)
+    if (fill) {
+      total <- abs(heights[length(heights)])
+      if (total > sqrt(.Machine$double.eps)) {
+        heights <- heights / total
+      }
     }
-  }
+    heights
+  })
+  previous <- c(0, heights[-length(heights)])
+  previous[!duplicated(df$xmin)] <- 0
+
   # We need to preserve ymin/ymax order. If ymax is lower than ymin in input, it should remain that way
   if (!is.null(df$ymin) && !is.null(df$ymax)) {
     max_is_lower <- df$ymax < df$ymin
   } else {
     max_is_lower <- rep(FALSE, nrow(df))
   }
-  ymin <- pmin(heights[-n], heights[-1])
-  ymax <- pmax(heights[-n], heights[-1])
+  ymin <- pmin(previous, heights)
+  ymax <- pmax(previous, heights)
   df$y <- (1 - vjust) * ymin + vjust * ymax
   df$ymin <- as.numeric(ifelse(max_is_lower, ymax, ymin))
   df$ymax <- as.numeric(ifelse(max_is_lower, ymin, ymax))
