@@ -309,11 +309,19 @@ FacetWrap <- ggproto(
 
     # Render individual axes
     ranges <- censor_labels(ranges, layout, axis_labels)
-    original <- render_axes(ranges, ranges, coord, theme, transpose = TRUE)
-
-    # Sort axes
     x_order <- if (axis_labels$x) layout$SCALE_X else seq_len(nrow(layout))
     y_order <- if (axis_labels$y) layout$SCALE_Y else seq_len(nrow(layout))
+
+    # Only render axes that the indexing below can select
+    original <- render_axes(
+      ranges[seq_len(max(x_order))],
+      ranges[seq_len(max(y_order))],
+      coord,
+      theme,
+      transpose = TRUE
+    )
+
+    # Sort axes
     original$x <- lapply(original$x, `[`, i = x_order)
     original$y <- lapply(original$y, `[`, i = y_order)
 
@@ -427,12 +435,16 @@ FacetWrap <- ggproto(
 
   attach_strips = function(self, table, layout, params, theme) {
     # Format labels
-    strips <- self$format_strip_labels(layout, params)
-    strips <- render_strips(strips$facets, strips$facets, theme = theme)
+    strips <- self$format_strip_labels(layout, params)$facets
+    position <- params$strip.position %||% "top"
+    if (position %in% c("top", "bottom")) {
+      strips <- render_strips(x = strips, theme = theme)$x
+    } else {
+      strips <- render_strips(y = strips, theme = theme)$y
+    }
 
     # Set position invariant parameters
     padding <- convertUnit(calc_element("strip.switch.pad.wrap", theme), "cm")
-    position <- params$strip.position %||% "top"
     pos <- substr(position, 1, 1)
     prefix <- paste0("strip-", pos)
 
@@ -440,7 +452,7 @@ FacetWrap <- ggproto(
     dim <- c(max(layout$ROW), max(layout$COL))
     index <- convertInd(layout$ROW, layout$COL, dim[1])
     mat <- matrix(list(zeroGrob()), dim[1], dim[2])
-    mat[index] <- unlist(unname(strips), recursive = FALSE)[[position]]
+    mat[index] <- strips[[position]]
 
     # Setup orientation dependent parameters
     if (position %in% c("top", "bottom")) {
