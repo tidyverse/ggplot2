@@ -1,7 +1,7 @@
 # ggplot2 (development version)
 
 * `facet_wrap()` is faster with many panels because it skips redundant axis
-  and strip rendering (@greglum).
+  and strip rendering (@greglum, #6963).
 
 * Faceting by a named vector no longer partially matches the `names` attribute
   in place of the `n` attribute (@taekop, #6891).
