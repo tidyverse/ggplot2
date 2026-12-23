@@ -1,5 +1,9 @@
 # ggplot2 (development version)
 
+* ggplot2 now requires S7 >= 1.0.0. Previously, a binary built with S7 >= 1.0.0
+  could be installed alongside an older S7, which led to errors such as
+  "object 'linewidth' not found" (@jssrom, #6961).
+
 * Faceting by a named vector no longer partially matches the `names` attribute
   in place of the `n` attribute (@taekop, #6891).
 
