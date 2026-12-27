@@ -16,6 +16,11 @@ NULL
 #' @param omit A character vector of automatically retrieved argument names
 #'   that should not be converted to user-facing arguments. Useful for
 #'   internally computed variables.
+#' @param inherit_params A logical of length 1. If `TRUE` (default), parameters
+#'   from the ggproto object are added as constructor arguments. Set to `FALSE`
+#'   to only include the standard arguments and those passed in `...`, which
+#'   avoids documentation mismatches if a parent class in another package
+#'   changes its arguments.
 #' @param env An environment to search for the object.
 #'
 #' @return A function
@@ -67,8 +72,10 @@ make_constructor.Geom <- function(
   ...,
   checks = exprs(),
   omit = character(),
+  inherit_params = TRUE,
   env = caller_env()
 ) {
+  check_bool(inherit_params)
   # Check that we can independently find the geom
   geom <- gsub("^geom_", "", snake_class(x))
   validate_subclass(geom, "Geom", env = env)
@@ -91,34 +98,36 @@ make_constructor.Geom <- function(
   }
 
   # Fill in values for parameters from draw functions
-  known_params <-
-    unique(c(
-      names(args),
-      fixed_fmls_names,
-      "flipped_aes",
-      x$aesthetics(),
-      omit
-    ))
-  missing_params <- setdiff(x$parameters(), known_params)
-  if (length(missing_params) > 0) {
-    draw_args <- ggproto_formals(x$draw_panel)
-    if ("..." %in% names(draw_args)) {
-      draw_args <- ggproto_formals(x$draw_group)
-    }
-    params <- intersect(missing_params, names(draw_args))
-    extra_args <- c(extra_args, params)
-    for (param in params) {
-      if (!identical(draw_args[[param]], quote(expr = ))) {
-        args[param] <- draw_args[param]
-      }
-    }
-    extra_args <- intersect(extra_args, names(args))
-    missing_params <- setdiff(missing_params, names(args))
+  if (inherit_params) {
+    known_params <-
+      unique(c(
+        names(args),
+        fixed_fmls_names,
+        "flipped_aes",
+        x$aesthetics(),
+        omit
+      ))
+    missing_params <- setdiff(x$parameters(), known_params)
     if (length(missing_params) > 0) {
-      cli::cli_warn(
-        "In {.fn geom_{geom}}: please consider providing default values for: \\
-        {missing_params}."
-      )
+      draw_args <- ggproto_formals(x$draw_panel)
+      if ("..." %in% names(draw_args)) {
+        draw_args <- ggproto_formals(x$draw_group)
+      }
+      params <- intersect(missing_params, names(draw_args))
+      extra_args <- c(extra_args, params)
+      for (param in params) {
+        if (!identical(draw_args[[param]], quote(expr = ))) {
+          args[param] <- draw_args[param]
+        }
+      }
+      extra_args <- intersect(extra_args, names(args))
+      missing_params <- setdiff(missing_params, names(args))
+      if (length(missing_params) > 0) {
+        cli::cli_warn(
+          "In {.fn geom_{geom}}: please consider providing default values for: \\
+          {missing_params}."
+        )
+      }
     }
   }
 
@@ -170,8 +179,10 @@ make_constructor.Stat <- function(
   ...,
   checks = exprs(),
   omit = character(),
+  inherit_params = TRUE,
   env = caller_env()
 ) {
+  check_bool(inherit_params)
   # Check that we can independently find the stat
   stat <- gsub("^stat_", "", snake_class(x))
   validate_subclass(stat, "Stat", env = env)
@@ -193,36 +204,37 @@ make_constructor.Stat <- function(
     cli::cli_abort("{.arg stat} is a reversed argument.")
   }
 
-  known_params <-
-    unique(c(
-      names(args),
-      fixed_fmls_names,
-      "flipped_aes",
-      x$aesthetics(),
-      omit
-    ))
-  missing_params <- setdiff(x$parameters(), known_params)
-
   # Fill in missing parameters from the compute methods
-  if (length(missing_params) > 0) {
-    compute_args <- ggproto_formals(x$compute_panel)
-    if ("..." %in% names(compute_args)) {
-      compute_args <- ggproto_formals(x$compute_group)
-    }
-    params <- intersect(missing_params, names(compute_args))
-    extra_args <- c(extra_args, params)
-    for (param in params) {
-      if (!identical(compute_args[[param]], missing_arg())) {
-        args[param] <- compute_args[param]
-      }
-    }
-    extra_args <- intersect(extra_args, names(args))
-    missing_params <- setdiff(missing_params, names(args))
+  if (inherit_params) {
+    known_params <-
+      unique(c(
+        names(args),
+        fixed_fmls_names,
+        "flipped_aes",
+        x$aesthetics(),
+        omit
+      ))
+    missing_params <- setdiff(x$parameters(), known_params)
     if (length(missing_params) > 0) {
-      cli::cli_warn(
-        "In {.fn stat_{stat}}: please consider providing default values for: \\
-        {missing_params}."
-      )
+      compute_args <- ggproto_formals(x$compute_panel)
+      if ("..." %in% names(compute_args)) {
+        compute_args <- ggproto_formals(x$compute_group)
+      }
+      params <- intersect(missing_params, names(compute_args))
+      extra_args <- c(extra_args, params)
+      for (param in params) {
+        if (!identical(compute_args[[param]], missing_arg())) {
+          args[param] <- compute_args[param]
+        }
+      }
+      extra_args <- intersect(extra_args, names(args))
+      missing_params <- setdiff(missing_params, names(args))
+      if (length(missing_params) > 0) {
+        cli::cli_warn(
+          "In {.fn stat_{stat}}: please consider providing default values for: \\
+          {missing_params}."
+        )
+      }
     }
   }
 

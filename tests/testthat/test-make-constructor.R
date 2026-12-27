@@ -76,3 +76,59 @@ test_that("make_constructor rejects bad input for `checks`", {
     error = TRUE
   )
 })
+
+test_that("make_constructor respects `inherit_params = FALSE`", {
+  GeomFoo <- ggproto(
+    "GeomFoo",
+    Geom,
+    draw_panel = function(data, panel_params, coord, my_param = "foo", extra) {
+      zeroGrob()
+    }
+  )
+  geom_foo <- make_constructor(GeomFoo, bar = 1, inherit_params = FALSE)
+  expect_equal(
+    names(formals(geom_foo)),
+    c(
+      "mapping",
+      "data",
+      "stat",
+      "position",
+      "...",
+      "bar",
+      "na.rm",
+      "show.legend",
+      "inherit.aes"
+    )
+  )
+
+  StatFoo <- ggproto(
+    "StatFoo",
+    Stat,
+    compute_panel = function(data, scales, my_param = "foo", extra) {
+      data
+    }
+  )
+  stat_foo <- make_constructor(
+    StatFoo,
+    geom = "point",
+    bar = 1,
+    inherit_params = FALSE
+  )
+  expect_equal(
+    names(formals(stat_foo)),
+    c(
+      "mapping",
+      "data",
+      "geom",
+      "position",
+      "...",
+      "bar",
+      "na.rm",
+      "show.legend",
+      "inherit.aes"
+    )
+  )
+
+  expect_error(make_constructor(GeomFoo, inherit_params = "no"))
+  expect_error(make_constructor(StatFoo, geom = "point", inherit_params = "no"))
+})
