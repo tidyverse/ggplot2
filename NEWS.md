@@ -1,5 +1,9 @@
 # ggplot2 (development version)
 
+* `position_dodge2(group.row = "many")` now keeps violins with their categories
+  when the axis or group order changes and counts groups when preserving widths
+  (@greglum).
+
 * Faceting by a named vector no longer partially matches the `names` attribute
   in place of the `n` attribute (@taekop, #6891).
 
