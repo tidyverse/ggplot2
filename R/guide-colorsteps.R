@@ -206,7 +206,7 @@ GuideColoursteps <- ggproto(
       params$key <- key
     }
 
-    params$title <- scale$make_title(params$title, scale$name, title)
+    params["title"] <- list(scale$make_title(params$title, scale$name, title))
 
     limits <- c(params$decor$min[1], params$decor$max[nrow(params$decor)])
     if (isTRUE(params$reverse)) {
