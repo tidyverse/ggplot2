@@ -240,7 +240,7 @@ GuideBins <- ggproto(
       key$.value <- 1 - key$.value
     }
 
-    params$title <- scale$make_title(params$title, scale$name, title)
+    params["title"] <- list(scale$make_title(params$title, scale$name, title))
     params$key <- key
     params
   },

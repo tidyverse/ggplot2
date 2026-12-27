@@ -59,3 +59,23 @@ test_that("dots are checked when making guides", {
     guide_legend(foo = "bar")
   )
 })
+
+test_that("NULL guide title stays in params and ignores outer title", {
+  p <- ggplot(mpg, aes(displ, hwy, colour = cty, fill = hwy, size = cyl)) +
+    geom_point(aes(shape = "a")) +
+    scale_shape_manual(name = NULL, values = 21) +
+    scale_colour_gradient(name = NULL) +
+    scale_fill_steps(name = NULL) +
+    scale_size_binned(name = NULL)
+
+  before <- ggplot_build(p)@plot@guides$params
+  local_bindings(title = "anything", .env = global_env())
+  after <- ggplot_build(p)@plot@guides$params
+
+  expect_length(after, 4)
+  expect_true(all(vapply(after, function(x) "title" %in% names(x), logical(1))))
+  expect_identical(
+    lapply(before, `[[`, "hash"),
+    lapply(after, `[[`, "hash")
+  )
+})
