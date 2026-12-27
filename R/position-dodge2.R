@@ -48,6 +48,9 @@ PositionDodge2 <- ggproto(
       n <- NULL
     } else {
       panels <- unname(split(data, data$PANEL))
+      if (isTRUE(self$group_row == "many")) {
+        panels <- lapply(panels, function(panel) vec_unique(dodge2_keys(panel)))
+      }
       if ("x" %in% names(data)) {
         # Point geom
         groups <- lapply(panels, function(panel) table(panel$x))
@@ -71,15 +74,18 @@ PositionDodge2 <- ggproto(
 
   compute_panel = function(data, params, scales) {
     data <- flip_data(data, params$flipped_aes)
-    key <- NULL
-    columns <- intersect(c("group", "x", "xmin", "xmax"), names(data))
-    if (isTRUE(params$group_row == "many") && length(columns) > 0) {
-      # Run-length encode (RLE) relevant variables
-      key <- vec_unrep(data[columns])
+    many <- isTRUE(params$group_row == "many")
+    keys <- data
+    if (many) {
+      keys <- dodge2_keys(data)
+      columns <- names(keys)
+      id <- vec_group_id(keys)
+      keys$.id <- id
+      keys <- keys[!duplicated(id), ]
     }
 
     collided <- collide2(
-      key$key %||% data,
+      keys,
       params$width,
       name = "position_dodge2",
       strategy = pos_dodge2,
@@ -89,9 +95,9 @@ PositionDodge2 <- ggproto(
       reverse = params$reverse
     )
 
-    if (!is.null(key)) {
-      # Decode RLE to full data
-      data[columns] <- vec_rep_each(collided[columns], key$times)
+    if (many) {
+      # collide2() sorts the keys, so match them back to the original rows.
+      data[columns] <- collided[match(id, collided$.id), columns, drop = FALSE]
     } else {
       data <- collided
     }
@@ -99,6 +105,10 @@ PositionDodge2 <- ggproto(
     flip_data(data, params$flipped_aes)
   }
 )
+
+dodge2_keys <- function(data) {
+  data[intersect(c("group", "x", "xmin", "xmax"), names(data))]
+}
 
 pos_dodge2 <- function(df, width, n = NULL, padding = 0.1) {
   if (!all(c("xmin", "xmax") %in% names(df))) {

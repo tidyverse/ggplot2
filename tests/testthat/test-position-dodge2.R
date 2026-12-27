@@ -59,6 +59,26 @@ test_that("groups with multiple rows are dodged", {
   )
 
   expect_all_equal(n_per_group(multi$x, multi$group), 1)
+
+  dodge <- position_dodge2(
+    width = 1,
+    group.row = "many",
+    reverse = TRUE,
+    preserve = "single"
+  )
+  reversed <- get_layer_data(p + geom_point(position = dodge))
+  expect_equal(as.numeric(reversed$x), rep(c(4 / 3, 1, 2 / 3), 3:1))
+})
+
+test_that("dodged violins follow reordered discrete limits", {
+  df <- data_frame(x = rep(c("a", "b"), each = 3), y = c(1:3, 11:13))
+  p <- ggplot(df, aes(x, y)) +
+    geom_violin(position = position_dodge2(group.row = "many")) +
+    scale_x_discrete(limits = c("b", "a"))
+
+  data <- get_layer_data(p)
+  expect_equal(as.numeric(data$x), ifelse(data$y < 10, 2, 1))
+  expect_doppelganger("reordered violins", p)
 })
 
 test_that("cols at the same x position are dodged", {
