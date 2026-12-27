@@ -13,6 +13,7 @@ make_constructor(x, ...)
   ...,
   checks = exprs(),
   omit = character(),
+  inherit_params = TRUE,
   env = caller_env()
 )
 
@@ -21,6 +22,7 @@ make_constructor(x, ...)
   ...,
   checks = exprs(),
   omit = character(),
+  inherit_params = TRUE,
   env = caller_env()
 )
 }
@@ -36,6 +38,12 @@ object, such as one constructed with \code{\link[rlang:exprs]{exprs()}}.}
 \item{omit}{A character vector of automatically retrieved argument names
 that should not be converted to user-facing arguments. Useful for
 internally computed variables.}
+
+\item{inherit_params}{A logical of length 1. If \code{TRUE} (default), parameters
+from the ggproto object are added as constructor arguments. Set to \code{FALSE}
+to only include the standard arguments and those passed in \code{...}, which
+avoids documentation mismatches if a parent class in another package
+changes its arguments.}
 
 \item{env}{An environment to search for the object.}
 }
