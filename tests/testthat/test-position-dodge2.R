@@ -78,6 +78,7 @@ test_that("dodged violins follow reordered discrete limits", {
 
   data <- get_layer_data(p)
   expect_equal(as.numeric(data$x), ifelse(data$y < 10, 2, 1))
+  expect_doppelganger("reordered violins", p)
 })
 
 test_that("cols at the same x position are dodged", {
