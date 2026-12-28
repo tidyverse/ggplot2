@@ -588,7 +588,7 @@ snake_case, so that \code{FacetNew} becomes \code{facet_new()}.
 NULL
 }
 \seealso{
-The the \href{https://ggplot2-book.org/extensions#new-facets}{new facets section} of the online ggplot2 book.
+The \href{https://ggplot2-book.org/extensions#new-facets}{new facets section} of the online ggplot2 book.
 
 Run \code{vignette("extending-ggplot2")}, in particular the "Creating a
 new faceting" section.

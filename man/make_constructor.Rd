@@ -25,7 +25,7 @@ make_constructor(x, ...)
 )
 }
 \arguments{
-\item{x}{An object to setup a constructor for.}
+\item{x}{An object to set up a constructor for.}
 
 \item{...}{Name-value pairs to use as additional arguments in the
 constructor. For layers, these are passed on to \code{\link[=layer]{layer(params)}}.}
@@ -43,9 +43,9 @@ internally computed variables.}
 A function
 }
 \description{
-The \code{make_constructor()} functions sets up a user-facing constructor for
+The \code{make_constructor()} function sets up a user-facing constructor for
 ggproto classes. Currently, \code{make_constructor()} is implemented for
-\code{Geom} classes.
+\code{Geom} and \code{Stat} classes.
 }
 \examples{
 # For testing purposes, a geom that returns grobs

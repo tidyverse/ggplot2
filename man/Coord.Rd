@@ -141,7 +141,7 @@ Nothing, this is called for the side effect of modifying scales.}
 
 \item{\code{setup_panel_params}}{\strong{Description}
 
-This function method is used to setup panel parameters per panel.
+This function method is used to set up panel parameters per panel.
 For efficiency reasons, this method is called once per combination of
 \code{x} and \code{y} scales. It is used to instantiate ViewScale class objects and
 ranges for position aesthetics and optionally append additional

@@ -56,7 +56,7 @@ NULL
 #' @usage NULL
 #' @family Layout components
 #' @keywords internal
-#' @seealso The the `r link_book("new facets section", "extensions#new-facets")`
+#' @seealso The `r link_book("new facets section", "extensions#new-facets")`
 #' @seealso Run `vignette("extending-ggplot2")`, in particular the "Creating a
 #' new faceting" section.
 #'
