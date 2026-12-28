@@ -206,7 +206,7 @@ Coord <- ggproto(
   #' @field setup_panel_params
   #' **Description**
   #'
-  #' This function method is used to setup panel parameters per panel.
+  #' This function method is used to set up panel parameters per panel.
   #' For efficiency reasons, this method is called once per combination of
   #' `x` and `y` scales. It is used to instantiate ViewScale class objects and
   #' ranges for position aesthetics and optionally append additional

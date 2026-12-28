@@ -855,7 +855,7 @@ Guide <- ggproto(
   #'
   #' A function method for determining the location or order of grobs in a
   #' gtable. Typically determines rows and columns where decor and labels are
-  #' placed. Titles are added seperately.You can override this method if your
+  #' placed. Titles are added separately. You can override this method if your
   #' extension directly descends from Guide.
   #'
   #' **Usage**

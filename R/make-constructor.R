@@ -4,11 +4,11 @@ NULL
 
 #' Produce boilerplate constructors
 #'
-#' The `make_constructor()` functions sets up a user-facing constructor for
+#' The `make_constructor()` function sets up a user-facing constructor for
 #' ggproto classes. Currently, `make_constructor()` is implemented for
-#' `Geom` classes.
+#' `Geom` and `Stat` classes.
 #'
-#' @param x An object to setup a constructor for.
+#' @param x An object to set up a constructor for.
 #' @param ... Name-value pairs to use as additional arguments in the
 #'   constructor. For layers, these are passed on to [`layer(params)`][layer()].
 #' @param checks A list of calls to be evaluated before construction of the
