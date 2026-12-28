@@ -14,7 +14,12 @@ NULL
 #'   For compatibility with the classic interface, can also be a
 #'   formula or character vector. Use either a one sided formula, `~a + b`,
 #'   or a character vector, `c("a", "b")`.
-#' @param nrow,ncol Number of rows and columns.
+#' @param nrow,ncol Requested grid dimensions. With fixed panel space, if you
+#'   supply only one dimension, the other is set to the smallest value that
+#'   fits all panels. The fill direction (`dir`) can leave fewer rows or
+#'   columns in the plot than requested. For example, with 12 panels and
+#'   `nrow = 5`, the default left-to-right fill uses four rows of three panels.
+#'   Use `dir = "tl"` to fill down the five rows before starting a new column.
 #' @param scales Should scales be fixed (`"fixed"`, the default),
 #'   free (`"free"`), or free in one dimension (`"free_x"`,
 #'   `"free_y"`)?
