@@ -1,5 +1,8 @@
 # ggplot2 (development version)
 
+* `geom_step(direction = "mid")` now preserves varying aesthetics for each
+  step (@XMbht, #6971).
+
 * Faceting by a named vector no longer partially matches the `names` attribute
   in place of the `n` attribute (@taekop, #6891).
 
