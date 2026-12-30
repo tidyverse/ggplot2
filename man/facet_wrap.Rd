@@ -30,7 +30,12 @@ For compatibility with the classic interface, can also be a
 formula or character vector. Use either a one sided formula, \code{~a + b},
 or a character vector, \code{c("a", "b")}.}
 
-\item{nrow, ncol}{Number of rows and columns.}
+\item{nrow, ncol}{Requested grid dimensions. With fixed panel space, if you
+supply only one dimension, the other is set to the smallest value that
+fits all panels. The fill direction (\code{dir}) can leave fewer rows or
+columns in the plot than requested. For example, with 12 panels and
+\code{nrow = 5}, the default left-to-right fill uses four rows of three panels.
+Use \code{dir = "tl"} to fill down the five rows before starting a new column.}
 
 \item{scales}{Should scales be fixed (\code{"fixed"}, the default),
 free (\code{"free"}), or free in one dimension (\code{"free_x"},
@@ -134,8 +139,10 @@ p <- ggplot(mpg, aes(displ, hwy)) + geom_point()
 # Use vars() to supply faceting variables:
 p + facet_wrap(vars(class))
 
-# Control the number of rows and columns with nrow and ncol
-p + facet_wrap(vars(class), nrow = 4)
+# For the seven classes in mpg, the default fill uses four rows.
+p + facet_wrap(vars(class), nrow = 5)
+# Fill down first to occupy all five rows.
+p + facet_wrap(vars(class), nrow = 5, dir = "tl")
 
 \donttest{
 # You can facet by multiple variables

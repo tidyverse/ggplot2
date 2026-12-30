@@ -1,5 +1,8 @@
 # ggplot2 (development version)
 
+* Documented how `facet_wrap()` combines `nrow` and `ncol` with `dir` when
+  panels do not fill the requested grid (@shi1720, #6907).
+
 * Faceting by a named vector no longer partially matches the `names` attribute
   in place of the `n` attribute (@taekop, #6891).
 
