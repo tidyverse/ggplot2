@@ -139,8 +139,10 @@ p <- ggplot(mpg, aes(displ, hwy)) + geom_point()
 # Use vars() to supply faceting variables:
 p + facet_wrap(vars(class))
 
-# Control the number of rows and columns with nrow and ncol
-p + facet_wrap(vars(class), nrow = 4)
+# For the seven classes in mpg, the default fill uses four rows.
+p + facet_wrap(vars(class), nrow = 5)
+# Fill down first to occupy all five rows.
+p + facet_wrap(vars(class), nrow = 5, dir = "tl")
 
 \donttest{
 # You can facet by multiple variables
