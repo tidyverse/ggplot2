@@ -79,7 +79,46 @@ test_that("stairstep() output is correct for direction = 'mid'", {
 })
 
 
+test_that("stairstep() preserves observation aesthetics for direction = 'mid'", {
+  df <- data_frame(
+    x = c(5, 1, 3),
+    y = c(30L, 10L, 20L),
+    colour = c("blue", "red", "green"),
+    linewidth = c(3, 1, 2),
+    alpha = c(0.8, 0.4, 0.6)
+  )
+  stepped <- stairstep(df, direction = "mid")
+  expect_equal(stepped$x, c(1, 2, 2, 4, 4, 5))
+  expect_equal(stepped$y, rep(c(10L, 20L, 30L), each = 2))
+  expect_equal(stepped$colour, rep(c("red", "green", "blue"), each = 2))
+  expect_equal(stepped$linewidth, rep(1:3, each = 2))
+  expect_equal(stepped$alpha, rep(c(0.4, 0.6, 0.8), each = 2))
+
+  expect_equal(stairstep(df, direction = "hv")$colour,
+    c("red", "green", "green", "blue", "blue"))
+  expect_equal(stairstep(df, direction = "vh")$colour,
+    c("red", "red", "green", "green", "blue"))
+})
+
+
 # Visual tests ------------------------------------------------------------
+
+test_that("mid steps draw varying aesthetics on their own observations", {
+  df <- data_frame(
+    x = 1:3, y = c(1, 3, 2),
+    colour = c("red", "green", "blue"),
+    linewidth = c(1, 2, 3), alpha = c(0.4, 0.6, 0.8)
+  )
+  expect_doppelganger(
+    "mid steps preserve varying aesthetics",
+    ggplot(df, aes(x, y, group = 1, colour = colour,
+      linewidth = linewidth, alpha = alpha)) +
+      geom_step(direction = "mid") +
+      scale_colour_identity() +
+      scale_linewidth_identity() +
+      scale_alpha_identity()
+  )
+})
 
 test_that("geom_path draws correctly", {
   set.seed(1)
