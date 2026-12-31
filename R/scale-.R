@@ -582,7 +582,7 @@ Scale <- ggproto(
       return()
     }
 
-    aesthetics <- intersect(self$aesthetics, names(df))
+    aesthetics <- transformed_aes(self, df)
     if (length(aesthetics) == 0) {
       return()
     }
