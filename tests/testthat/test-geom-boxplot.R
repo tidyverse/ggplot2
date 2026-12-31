@@ -142,3 +142,152 @@ test_that("quantile.type = 7 matches default behavior (backward compatible)", {
   expect_equal(d_default$middle, d_t7$middle)
   expect_equal(d_default$upper, d_t7$upper)
 })
+
+test_that("notches follow the transformation of the y-scale (#6974)", {
+  df <- data_frame0(
+    x = "A",
+    ymin = 2,
+    lower = 3,
+    middle = 4,
+    upper = 6,
+    ymax = 8,
+    notchlower = 3.5,
+    notchupper = 4.5
+  )
+
+  box <- ggplot(
+    df,
+    aes(
+      x,
+      ymin = ymin,
+      lower = lower,
+      middle = middle,
+      upper = upper,
+      ymax = ymax,
+      notchlower = notchlower,
+      notchupper = notchupper
+    )
+  ) +
+    geom_boxplot(stat = "identity", notch = TRUE)
+
+  ld <- get_layer_data(box + scale_y_log10())
+  expect_equal(ld$notchlower, log10(3.5))
+  expect_equal(ld$notchupper, log10(4.5))
+  # Used to throw 'Notch went outside hinges' message
+  expect_silent(get_layer_grob(box + scale_y_log10()))
+
+  ld <- get_layer_data(box + scale_y_reverse())
+  expect_equal(ld$notchlower, -3.5)
+  expect_equal(ld$notchupper, -4.5)
+
+  crossbar <- ggplot(
+    df,
+    aes(
+      x,
+      middle,
+      ymin = lower,
+      ymax = upper,
+      ynotchlower = notchlower,
+      ynotchupper = notchupper,
+      notchwidth = 0.5
+    )
+  ) +
+    geom_crossbar()
+
+  ld <- get_layer_data(crossbar + scale_y_log10())
+  expect_equal(ld$ynotchlower, log10(3.5))
+  expect_equal(ld$ynotchupper, log10(4.5))
+})
+
+test_that("notches follow the transformation of the x-scale when horizontal (#6974)", {
+  df <- data_frame0(
+    y = c(1, 2),
+    min = 2,
+    lower = 3,
+    middle = 4,
+    upper = 6,
+    max = 8,
+    notchlower = 3.5,
+    notchupper = 4.5
+  )
+
+  box <- ggplot(
+    df,
+    aes(
+      y = y,
+      xmin = min,
+      xlower = lower,
+      xmiddle = middle,
+      xupper = upper,
+      xmax = max,
+      notchlower = notchlower,
+      notchupper = notchupper,
+      group = y
+    )
+  ) +
+    geom_boxplot(stat = "identity", notch = TRUE, orientation = "y")
+
+  ld <- get_layer_data(box + scale_x_log10())
+  expect_equal(ld$notchlower, log10(c(3.5, 3.5)))
+  expect_equal(ld$notchupper, log10(c(4.5, 4.5)))
+  expect_silent(get_layer_grob(box + scale_x_log10()))
+
+  # The other scale has no effect on the notches
+  ld <- get_layer_data(box + scale_y_log10())
+  expect_equal(ld$notchlower, c(3.5, 3.5))
+
+  crossbar <- ggplot(
+    df,
+    aes(
+      middle,
+      y,
+      xmin = lower,
+      xmax = upper,
+      ynotchlower = notchlower,
+      ynotchupper = notchupper,
+      notchwidth = 0.5
+    )
+  ) +
+    geom_crossbar(orientation = "y")
+
+  ld <- get_layer_data(crossbar + scale_x_log10())
+  expect_equal(ld$ynotchlower, log10(c(3.5, 3.5)))
+  expect_equal(ld$ynotchupper, log10(c(4.5, 4.5)))
+
+  # Notches computed by the stat are the same in both orientations
+  vertical <- get_layer_data(
+    ggplot(mpg, aes(drv, hwy)) + geom_boxplot(notch = TRUE) + scale_y_log10()
+  )
+  flipped <- get_layer_data(
+    ggplot(mpg, aes(hwy, drv)) + geom_boxplot(notch = TRUE) + scale_x_log10()
+  )
+  expect_equal(flipped$notchlower, vertical$notchlower)
+  expect_equal(flipped$notchupper, vertical$notchupper)
+})
+
+test_that("computed notches are on the same scale as other computed variables", {
+  p <- ggplot(
+    mpg,
+    aes(
+      "A",
+      hwy,
+      upper_label = after_stat(upper),
+      notch_label = after_stat(notchupper)
+    )
+  ) +
+    stat_boxplot() +
+    scale_y_log10()
+
+  ld <- get_layer_data(p)
+  expect_equal(log10(ld$upper_label), ld$upper)
+  expect_equal(log10(ld$notch_label), ld$notchupper)
+})
+
+test_that("notches do not contribute to the range of the y-scale", {
+  # Small sample, so notches exceed the range of the data
+  df <- data_frame0(x = "A", y = c(1, 1, 1, 9, 9))
+  p <- ggplot(df, aes(x, y)) + geom_boxplot()
+
+  expect_lt(get_layer_data(p)$notchlower, 1)
+  expect_equal(get_panel_scales(p)$y$get_limits(), c(1, 9))
+})

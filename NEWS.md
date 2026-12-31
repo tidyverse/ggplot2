@@ -1,5 +1,9 @@
 # ggplot2 (development version)
 
+* The notches in `geom_boxplot(stat = "identity", notch = TRUE)` and 
+  `geom_crossbar()` now follow the transformation of the position 
+  scale (@FlakesZ, #6974).
+
 * Faceting by a named vector no longer partially matches the `names` attribute
   in place of the `n` attribute (@taekop, #6891).
 

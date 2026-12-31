@@ -154,7 +154,7 @@ ScalesList <- ggproto(
       lapply(
         scales,
         function(scale) {
-          aesthetics <- intersect(scale$aesthetics, names(df))
+          aesthetics <- transformed_aes(scale, df)
           if (length(aesthetics) == 0) {
             return()
           }
@@ -230,3 +230,19 @@ ScalesList <- ggproto(
     }
   }
 )
+
+# Aesthetics in `df` that should be (back)transformed by `scale`
+transformed_aes <- function(scale, df) {
+  aesthetics <- scale$aesthetics
+  if (any(ggplot_global$notch_aes %in% names(df))) {
+    # Notches have the same names in both orientations, so the other aesthetics
+    # tell which scale they belong to
+    horizontal <- any(c("xlower", "xmiddle", "xupper") %in% names(df)) ||
+      (all(c("xmin", "xmax") %in% names(df)) &&
+        !any(c("ymin", "ymax") %in% names(df)))
+    if ((if (horizontal) "x" else "y") %in% aesthetics) {
+      aesthetics <- c(aesthetics, ggplot_global$notch_aes)
+    }
+  }
+  intersect(aesthetics, names(df))
+}

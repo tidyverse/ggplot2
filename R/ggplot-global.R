@@ -111,4 +111,15 @@ ggplot_global$y_aes <- c(
   "y0"
 )
 
+# Boxplot notches should follow the transformation of a position scale, but are
+# not in `x_aes` or `y_aes` because they should not contribute to the range of the
+# scale: `stat_boxplot()` computes notches regardless of whether they are drawn.
+# Their names do not depend on the orientation. See `transformed_aes()`.
+ggplot_global$notch_aes <- c(
+  "notchlower",
+  "notchupper",
+  "ynotchlower",
+  "ynotchupper"
+)
+
 ggplot_global$edition <- NULL
