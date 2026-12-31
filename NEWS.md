@@ -1,5 +1,7 @@
 # ggplot2 (development version)
 
+* `geom_rect()` no longer errors for single-row data when corners are derived
+  from aesthetics such as `x`/`width` or `y`/`height` (@LooneY2K, #6975).
 * Faceting by a named vector no longer partially matches the `names` attribute
   in place of the `n` attribute (@taekop, #6891).
 

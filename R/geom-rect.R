@@ -35,7 +35,7 @@ GeomRect <- ggproto(
         fun = snake_class(self),
         type = "x"
       )
-      i <- lengths(x) > 1
+      i <- lengths(x) > 0
       data[c("xmin", "xmax")[i]] <- x[i]
     }
     if (is.null(data$ymin) || is.null(data$ymax)) {
@@ -47,7 +47,7 @@ GeomRect <- ggproto(
         fun = snake_class(self),
         type = "y"
       )
-      i <- lengths(y) > 1
+      i <- lengths(y) > 0
       data[c("ymin", "ymax")[i]] <- y[i]
     }
     data
